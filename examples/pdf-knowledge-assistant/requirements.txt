@@ -1,0 +1,7 @@
+# core
+pydantic>=2
+pypdf>=4
+# optional: FAISS vector store (falls back to the in-memory store when missing)
+faiss-cpu>=1.8
+numpy>=1.26
+# install ragkit itself from the repository: pip install -e shared/

@@ -1,0 +1,522 @@
+{
+  "generated_by": "adapters/codex/build_codex_index.py",
+  "note": "Claude Skills and Codex/ChatGPT do not share a format. This index points agents at the shared SKILL.md files, Python tools and prompts. Regenerate it; do not edit by hand.",
+  "skills": [
+    {
+      "name": "rag-agentic-workflows",
+      "description": "Designs and runs agentic RAG with LangGraph - query planning, retrieval agent, research agent, reranking agent, answer agent, reflection and claim verification, human-in-the-loop approval, multi-agent patterns, tool calling with permission boundaries, step limits and checkpointing with resume. Use when questions need several retrieval rounds, comparisons, research across sources or tools, when answers must be self-checked before they are shown, when a workflow must pause for human approval, or when someone asks to build an agentic RAG, a LangGraph RAG graph, a research agent or a multi-agent RAG system. Includes agentic_rag.py (works without LangGraph in a fallback mode).",
+      "skill_md": "skills/rag-agentic-workflows/SKILL.md",
+      "run_from": "skills/rag-agentic-workflows",
+      "tools": [
+        {
+          "name": "agentic_rag.py",
+          "path": "skills/rag-agentic-workflows/scripts/agentic_rag.py",
+          "exists": false
+        }
+      ],
+      "prompts": [
+        "agentic-rag.design-agentic-rag"
+      ],
+      "references": [
+        "skills/rag-agentic-workflows/references/langgraph-patterns.md"
+      ]
+    },
+    {
+      "name": "rag-architecture-design",
+      "description": "Designs retrieval-augmented generation (RAG) systems before any code is written - gathers requirements, picks a pattern (basic, advanced, hybrid, agentic, graph, multimodal, hierarchical, enterprise, streaming, multi-tenant), draws Mermaid architecture diagrams, compares vector databases and retrieval strategies, sizes storage and QPS, plans scalability and high availability, and estimates cost. Use when someone asks to design, architect, plan, scope or review a RAG system, chatbot over documents, knowledge assistant or semantic search service, asks which RAG pattern or vector database to use, or wants a cost or capacity estimate. Includes rag_architect.py (recommend, diagram, estimate).",
+      "skill_md": "skills/rag-architecture-design/SKILL.md",
+      "run_from": "skills/rag-architecture-design",
+      "tools": [
+        {
+          "name": "rag_architect.py",
+          "path": "skills/rag-architecture-design/scripts/rag_architect.py",
+          "exists": true
+        }
+      ],
+      "prompts": [
+        "architecture.design-rag-system",
+        "optimization.optimize-performance",
+        "vector-database.select-vector-database"
+      ],
+      "references": [
+        "skills/rag-architecture-design/references/cost-estimation.md",
+        "skills/rag-architecture-design/references/patterns.md",
+        "skills/rag-architecture-design/references/requirements-template.json",
+        "skills/rag-architecture-design/references/vector-db-comparison.md"
+      ]
+    },
+    {
+      "name": "rag-chunking-engineering",
+      "description": "Selects, tunes and tests chunking strategies for RAG - fixed, recursive, token, semantic, structure-aware, markdown heading, parent-child, sliding window, table-aware and code-aware chunking - with chunk visualization, chunk size and overlap comparison, token analysis and retrieval-quality comparison between strategies. Use when someone asks how to chunk or split documents, what chunk size or overlap to use, why answers are cut off or missing context, why tables or code get split, or wants to compare chunking strategies with recall@k. Includes chunking_engine.py, chunk_visualizer.py, token_analyzer.py and chunk_compare.py.",
+      "skill_md": "skills/rag-chunking-engineering/SKILL.md",
+      "run_from": "skills/rag-chunking-engineering",
+      "tools": [
+        {
+          "name": "chunk_compare.py",
+          "path": "skills/rag-chunking-engineering/scripts/chunk_compare.py",
+          "exists": true
+        },
+        {
+          "name": "chunk_visualizer.py",
+          "path": "skills/rag-chunking-engineering/scripts/chunk_visualizer.py",
+          "exists": true
+        },
+        {
+          "name": "chunking_engine.py",
+          "path": "skills/rag-chunking-engineering/scripts/chunking_engine.py",
+          "exists": true
+        },
+        {
+          "name": "token_analyzer.py",
+          "path": "skills/rag-chunking-engineering/scripts/token_analyzer.py",
+          "exists": true
+        }
+      ],
+      "prompts": [
+        "chunking.select-chunking-strategy",
+        "debugging.debug-rag-pipeline",
+        "ingestion.build-ingestion-pipeline",
+        "retrieval.optimize-retrieval"
+      ],
+      "references": [
+        "skills/rag-chunking-engineering/references/strategy-details.md"
+      ]
+    },
+    {
+      "name": "rag-document-ingestion",
+      "description": "Builds and debugs document ingestion for RAG - loading PDF, DOCX, CSV, Excel, HTML, Markdown, JSON and web URLs, OCR for scanned images, table extraction, structure parsing, text cleaning, metadata extraction, exact and near-duplicate detection, document versioning, incremental (delta) ingestion with a manifest, and retries. Use when someone needs to ingest, load, parse, clean or index documents for a RAG system, sees garbled PDF text, lost tables, duplicate chunks or stale documents, or asks how to re-ingest only what changed. Includes document_loader.py, document_parser.py, metadata_extractor.py, document_cleaner.py, deduplicator.py and ingest_pipeline.py.",
+      "skill_md": "skills/rag-document-ingestion/SKILL.md",
+      "run_from": "skills/rag-document-ingestion",
+      "tools": [
+        {
+          "name": "deduplicator.py",
+          "path": "skills/rag-document-ingestion/scripts/deduplicator.py",
+          "exists": true
+        },
+        {
+          "name": "document_cleaner.py",
+          "path": "skills/rag-document-ingestion/scripts/document_cleaner.py",
+          "exists": true
+        },
+        {
+          "name": "document_loader.py",
+          "path": "skills/rag-document-ingestion/scripts/document_loader.py",
+          "exists": true
+        },
+        {
+          "name": "document_parser.py",
+          "path": "skills/rag-document-ingestion/scripts/document_parser.py",
+          "exists": true
+        },
+        {
+          "name": "ingest_pipeline.py",
+          "path": "skills/rag-document-ingestion/scripts/ingest_pipeline.py",
+          "exists": true
+        },
+        {
+          "name": "metadata_extractor.py",
+          "path": "skills/rag-document-ingestion/scripts/metadata_extractor.py",
+          "exists": true
+        }
+      ],
+      "prompts": [
+        "ingestion.build-ingestion-pipeline"
+      ],
+      "references": [
+        "skills/rag-document-ingestion/references/formats-and-pitfalls.md",
+        "skills/rag-document-ingestion/references/incremental-ingestion.md"
+      ]
+    },
+    {
+      "name": "rag-embedding-engineering",
+      "description": "Chooses, runs and operates embedding models for RAG - OpenAI, Azure OpenAI, Sentence Transformers and Hugging Face models behind one configurable interface, with batching, retries, a SQLite embedding cache, model versioning, dimension validation, re-embedding and migration planning, and in-domain benchmarking. Use when someone asks which embedding model to use, how to generate or cache embeddings, why vectors have the wrong dimension, how to switch embedding models without downtime, how much embedding will cost, or wants to benchmark embedding models on their own queries. Includes embedding_generator.py and embedding_benchmark.py.",
+      "skill_md": "skills/rag-embedding-engineering/SKILL.md",
+      "run_from": "skills/rag-embedding-engineering",
+      "tools": [
+        {
+          "name": "embedding_benchmark.py",
+          "path": "skills/rag-embedding-engineering/scripts/embedding_benchmark.py",
+          "exists": true
+        },
+        {
+          "name": "embedding_generator.py",
+          "path": "skills/rag-embedding-engineering/scripts/embedding_generator.py",
+          "exists": true
+        }
+      ],
+      "prompts": [
+        "embeddings.plan-reembedding-migration",
+        "embeddings.select-embedding-model"
+      ],
+      "references": [
+        "skills/rag-embedding-engineering/references/models-and-versioning.md"
+      ]
+    },
+    {
+      "name": "rag-evaluation-benchmarking",
+      "description": "Measures and benchmarks RAG quality, speed and cost - retrieval metrics (Recall@K, Precision@K, MRR, nDCG, hit rate), answer metrics (faithfulness, answer relevancy, context precision, context recall, citation correctness, hallucination detection), latency p50/p95, tokens and cost per query, Ragas and DeepEval adapters, evaluation dataset design, config comparisons and CI regression gates. Use when someone asks whether a RAG change helped, how good a RAG system is, how to build an eval set or golden dataset, how to compare chunking, embedding, retrieval or prompt configurations, how to catch hallucinations, or how to block regressions before release. Includes rag_evaluator.py and rag_benchmark.py.",
+      "skill_md": "skills/rag-evaluation-benchmarking/SKILL.md",
+      "run_from": "skills/rag-evaluation-benchmarking",
+      "tools": [
+        {
+          "name": "rag_benchmark.py",
+          "path": "skills/rag-evaluation-benchmarking/scripts/rag_benchmark.py",
+          "exists": false
+        },
+        {
+          "name": "rag_evaluator.py",
+          "path": "skills/rag-evaluation-benchmarking/scripts/rag_evaluator.py",
+          "exists": false
+        }
+      ],
+      "prompts": [
+        "architecture.design-rag-system",
+        "chunking.select-chunking-strategy",
+        "debugging.debug-rag-pipeline",
+        "deployment.deploy-to-production",
+        "embeddings.plan-reembedding-migration",
+        "embeddings.select-embedding-model",
+        "evaluation.build-evaluation-suite",
+        "optimization.optimize-performance",
+        "optimization.reduce-hallucinations",
+        "reranking.implement-reranking",
+        "retrieval.generate-citations",
+        "retrieval.optimize-retrieval",
+        "security.prompt-injection-red-team"
+      ],
+      "references": [
+        "skills/rag-evaluation-benchmarking/references/datasets-and-gates.md",
+        "skills/rag-evaluation-benchmarking/references/metrics.md",
+        "skills/rag-evaluation-benchmarking/references/ragas-deepeval.md"
+      ]
+    },
+    {
+      "name": "rag-graph-engineering",
+      "description": "Builds Graph RAG - entity extraction, relation extraction, knowledge graph construction, entity resolution, graph traversal and shortest paths, graph retrieval, vector plus graph hybrid retrieval, multi-hop question answering with citations, Mermaid graph visualization, and Neo4j storage. Use when questions depend on relationships across documents (who reports to whom, which products depend on a supplier, what is affected by an incident), plain vector RAG fails on multi-hop questions, or someone asks to build a knowledge graph from documents, use Neo4j with RAG, or visualize entities and relations. Includes graph_builder.py and graph_query.py.",
+      "skill_md": "skills/rag-graph-engineering/SKILL.md",
+      "run_from": "skills/rag-graph-engineering",
+      "tools": [
+        {
+          "name": "graph_builder.py",
+          "path": "skills/rag-graph-engineering/scripts/graph_builder.py",
+          "exists": false
+        },
+        {
+          "name": "graph_query.py",
+          "path": "skills/rag-graph-engineering/scripts/graph_query.py",
+          "exists": false
+        }
+      ],
+      "prompts": [
+        "graph-rag.build-graph-rag"
+      ],
+      "references": [
+        "skills/rag-graph-engineering/references/graph-rag-design.md"
+      ]
+    },
+    {
+      "name": "rag-production-engineering",
+      "description": "Takes a RAG pipeline to production - FastAPI service with REST and streaming (SSE) endpoints, API-key or token auth, multi-tenancy with tenant forced into every filter, Redis response cache, background ingestion workers and queues, structured logging, tracing, Prometheus metrics, monitoring and alerting, Docker, Kubernetes, CI/CD with an evaluation gate, and AWS or Azure deployment. Use when someone asks to serve, deploy, scale, containerise, monitor or operate a RAG system, build a RAG API, add streaming, caching, auth or tenants, set SLOs and alerts, or plan a production rollout. Includes rag_pipeline.py, rag_api.py and rag_monitor.py.",
+      "skill_md": "skills/rag-production-engineering/SKILL.md",
+      "run_from": "skills/rag-production-engineering",
+      "tools": [
+        {
+          "name": "rag_api.py",
+          "path": "skills/rag-production-engineering/scripts/rag_api.py",
+          "exists": false
+        },
+        {
+          "name": "rag_monitor.py",
+          "path": "skills/rag-production-engineering/scripts/rag_monitor.py",
+          "exists": false
+        },
+        {
+          "name": "rag_pipeline.py",
+          "path": "skills/rag-production-engineering/scripts/rag_pipeline.py",
+          "exists": true
+        }
+      ],
+      "prompts": [
+        "deployment.deploy-to-production",
+        "optimization.optimize-performance",
+        "security.security-review"
+      ],
+      "references": [
+        "skills/rag-production-engineering/references/deployment.md",
+        "skills/rag-production-engineering/references/observability.md",
+        "skills/rag-production-engineering/references/serving-and-scaling.md"
+      ]
+    },
+    {
+      "name": "rag-prompt-engineering",
+      "description": "Writes and manages prompts for RAG systems - grounded answer prompts with citations and \"I don't know\" abstention, context formatting with chunk ids, prompt-injection-resistant delimiting of retrieved text, query-rewrite and extraction prompts, and a library of 20 reusable engineering prompts (architecture, ingestion, chunking, embeddings, vector database, retrieval, reranking, graph RAG, agentic RAG, evaluation, optimization, debugging, security, deployment) with a stdlib renderer and validator. Use when someone asks for a RAG system prompt or answer prompt, wants citations or fewer hallucinations from the prompt side, needs a ready-made prompt for a RAG engineering task, or wants to list, render or check the prompt library. Includes prompt_render.py (list, show, render, check).",
+      "skill_md": "skills/rag-prompt-engineering/SKILL.md",
+      "run_from": "skills/rag-prompt-engineering",
+      "tools": [
+        {
+          "name": "prompt_render.py",
+          "path": "skills/rag-prompt-engineering/scripts/prompt_render.py",
+          "exists": true
+        }
+      ],
+      "prompts": [
+        "agentic-rag.design-agentic-rag",
+        "architecture.design-rag-system",
+        "chunking.select-chunking-strategy",
+        "debugging.debug-rag-pipeline",
+        "deployment.deploy-to-production",
+        "embeddings.plan-reembedding-migration",
+        "embeddings.select-embedding-model",
+        "evaluation.build-evaluation-suite",
+        "graph-rag.build-graph-rag",
+        "ingestion.build-ingestion-pipeline",
+        "optimization.optimize-performance",
+        "optimization.reduce-hallucinations",
+        "reranking.implement-reranking",
+        "retrieval.construct-context",
+        "retrieval.generate-citations",
+        "retrieval.implement-hybrid-search",
+        "retrieval.optimize-retrieval",
+        "security.prompt-injection-red-team",
+        "security.security-review",
+        "vector-database.select-vector-database"
+      ],
+      "references": [
+        "skills/rag-prompt-engineering/references/answer-prompt-patterns.md"
+      ]
+    },
+    {
+      "name": "rag-retrieval-optimization",
+      "description": "Improves and debugs RAG retrieval - dense, sparse BM25 and hybrid search, reciprocal rank fusion (RRF) and weighted fusion, metadata filters, query rewriting, multi-query, query decomposition, HyDE, contextual retrieval, cross-encoder and LLM reranking, parent document retrieval, context compression, token-budgeted context building, and per-query retrieval debugging. Use when RAG answers miss relevant documents, exact codes or names are not found, the right chunk ranks too low, follow-up questions fail, context is too long or noisy, or someone asks to add hybrid search, reranking or query rewriting. Includes retriever.py, hybrid_search.py, reranker.py, query_rewriter.py, context_builder.py and retrieval_debugger.py.",
+      "skill_md": "skills/rag-retrieval-optimization/SKILL.md",
+      "run_from": "skills/rag-retrieval-optimization",
+      "tools": [
+        {
+          "name": "context_builder.py",
+          "path": "skills/rag-retrieval-optimization/scripts/context_builder.py",
+          "exists": true
+        },
+        {
+          "name": "hybrid_search.py",
+          "path": "skills/rag-retrieval-optimization/scripts/hybrid_search.py",
+          "exists": true
+        },
+        {
+          "name": "query_rewriter.py",
+          "path": "skills/rag-retrieval-optimization/scripts/query_rewriter.py",
+          "exists": true
+        },
+        {
+          "name": "reranker.py",
+          "path": "skills/rag-retrieval-optimization/scripts/reranker.py",
+          "exists": true
+        },
+        {
+          "name": "retrieval_debugger.py",
+          "path": "skills/rag-retrieval-optimization/scripts/retrieval_debugger.py",
+          "exists": true
+        },
+        {
+          "name": "retriever.py",
+          "path": "skills/rag-retrieval-optimization/scripts/retriever.py",
+          "exists": true
+        }
+      ],
+      "prompts": [
+        "agentic-rag.design-agentic-rag",
+        "debugging.debug-rag-pipeline",
+        "evaluation.build-evaluation-suite",
+        "graph-rag.build-graph-rag",
+        "optimization.reduce-hallucinations",
+        "reranking.implement-reranking",
+        "retrieval.construct-context",
+        "retrieval.implement-hybrid-search",
+        "retrieval.optimize-retrieval"
+      ],
+      "references": [
+        "skills/rag-retrieval-optimization/references/debugging-playbook.md",
+        "skills/rag-retrieval-optimization/references/techniques.md"
+      ]
+    },
+    {
+      "name": "rag-security-engineering",
+      "description": "Secures RAG systems end to end - threat modelling, prompt injection (direct and indirect, in documents and queries), document and knowledge-base poisoning, data leakage, tenant isolation, ACL-aware retrieval, PII detection and redaction, secret scanning and secret management, source validation (allowlists, SSRF), audit logging, secure ingestion and tool permission boundaries for agents. Use when someone asks for a RAG security review or threat model, worries that users can see documents they should not, that documents could hijack the model, that PII or secrets are indexed, wants to red-team a RAG app, add ACLs or tenant isolation, or prepare for a compliance audit. Includes rag_security_scan.py and tenant_isolation_test.py.",
+      "skill_md": "skills/rag-security-engineering/SKILL.md",
+      "run_from": "skills/rag-security-engineering",
+      "tools": [
+        {
+          "name": "rag_security_scan.py",
+          "path": "skills/rag-security-engineering/scripts/rag_security_scan.py",
+          "exists": true
+        },
+        {
+          "name": "tenant_isolation_test.py",
+          "path": "skills/rag-security-engineering/scripts/tenant_isolation_test.py",
+          "exists": true
+        }
+      ],
+      "prompts": [
+        "agentic-rag.design-agentic-rag",
+        "deployment.deploy-to-production",
+        "ingestion.build-ingestion-pipeline",
+        "security.prompt-injection-red-team",
+        "security.security-review"
+      ],
+      "references": [
+        "skills/rag-security-engineering/references/controls.md",
+        "skills/rag-security-engineering/references/red-team-checklist.md",
+        "skills/rag-security-engineering/references/threat-model.md"
+      ]
+    },
+    {
+      "name": "rag-vector-database",
+      "description": "Sets up, operates and benchmarks vector databases for RAG - FAISS, Chroma, Qdrant, pgvector (PostgreSQL), Pinecone, Weaviate and an in-memory store behind one interface - covering create/read/update/delete, metadata filters, namespaces and tenants, persistence, backup and recovery, index tuning and insert/search/recall benchmarks. Use when someone asks which vector database to use, how to index, upsert, delete, filter or namespace vectors, how to back up or restore an index, why filtered search returns too few results, or wants to benchmark vector stores. Includes vector_store.py and vectordb_benchmark.py.",
+      "skill_md": "skills/rag-vector-database/SKILL.md",
+      "run_from": "skills/rag-vector-database",
+      "tools": [
+        {
+          "name": "vector_store.py",
+          "path": "skills/rag-vector-database/scripts/vector_store.py",
+          "exists": true
+        },
+        {
+          "name": "vectordb_benchmark.py",
+          "path": "skills/rag-vector-database/scripts/vectordb_benchmark.py",
+          "exists": true
+        }
+      ],
+      "prompts": [
+        "architecture.design-rag-system",
+        "embeddings.plan-reembedding-migration",
+        "embeddings.select-embedding-model",
+        "retrieval.implement-hybrid-search",
+        "vector-database.select-vector-database"
+      ],
+      "references": [
+        "skills/rag-vector-database/references/backends.md"
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "agentic-rag.design-agentic-rag",
+      "title": "Design an agentic RAG workflow",
+      "area": "agentic-rag",
+      "file": "prompts/agentic-rag/design-agentic-rag.md"
+    },
+    {
+      "id": "architecture.design-rag-system",
+      "title": "Design a production RAG system",
+      "area": "architecture",
+      "file": "prompts/architecture/design-rag-system.md"
+    },
+    {
+      "id": "chunking.select-chunking-strategy",
+      "title": "Select and tune a chunking strategy",
+      "area": "chunking",
+      "file": "prompts/chunking/select-chunking-strategy.md"
+    },
+    {
+      "id": "debugging.debug-rag-pipeline",
+      "title": "Debug a wrong or missing RAG answer",
+      "area": "debugging",
+      "file": "prompts/debugging/debug-rag-pipeline.md"
+    },
+    {
+      "id": "deployment.deploy-to-production",
+      "title": "Deploy a RAG system to production",
+      "area": "deployment",
+      "file": "prompts/deployment/deploy-to-production.md"
+    },
+    {
+      "id": "embeddings.plan-reembedding-migration",
+      "title": "Plan a zero-downtime re-embedding migration",
+      "area": "embeddings",
+      "file": "prompts/embeddings/plan-reembedding-migration.md"
+    },
+    {
+      "id": "embeddings.select-embedding-model",
+      "title": "Select an embedding model",
+      "area": "embeddings",
+      "file": "prompts/embeddings/select-embedding-model.md"
+    },
+    {
+      "id": "evaluation.build-evaluation-suite",
+      "title": "Build a RAG evaluation suite and regression gate",
+      "area": "evaluation",
+      "file": "prompts/evaluation/build-evaluation-suite.md"
+    },
+    {
+      "id": "graph-rag.build-graph-rag",
+      "title": "Build a Graph RAG system",
+      "area": "graph-rag",
+      "file": "prompts/graph-rag/build-graph-rag.md"
+    },
+    {
+      "id": "ingestion.build-ingestion-pipeline",
+      "title": "Build a document ingestion pipeline",
+      "area": "ingestion",
+      "file": "prompts/ingestion/build-ingestion-pipeline.md"
+    },
+    {
+      "id": "optimization.optimize-performance",
+      "title": "Optimize RAG latency and cost",
+      "area": "optimization",
+      "file": "prompts/optimization/optimize-performance.md"
+    },
+    {
+      "id": "optimization.reduce-hallucinations",
+      "title": "Reduce hallucinations in a RAG system",
+      "area": "optimization",
+      "file": "prompts/optimization/reduce-hallucinations.md"
+    },
+    {
+      "id": "reranking.implement-reranking",
+      "title": "Implement a reranking stage",
+      "area": "reranking",
+      "file": "prompts/reranking/implement-reranking.md"
+    },
+    {
+      "id": "retrieval.construct-context",
+      "title": "Construct the LLM context from retrieved chunks",
+      "area": "retrieval",
+      "file": "prompts/retrieval/construct-context.md"
+    },
+    {
+      "id": "retrieval.generate-citations",
+      "title": "Generate verifiable citations in RAG answers",
+      "area": "retrieval",
+      "file": "prompts/retrieval/generate-citations.md"
+    },
+    {
+      "id": "retrieval.implement-hybrid-search",
+      "title": "Implement hybrid (BM25 + dense) search",
+      "area": "retrieval",
+      "file": "prompts/retrieval/implement-hybrid-search.md"
+    },
+    {
+      "id": "retrieval.optimize-retrieval",
+      "title": "Optimize retrieval quality",
+      "area": "retrieval",
+      "file": "prompts/retrieval/optimize-retrieval.md"
+    },
+    {
+      "id": "security.prompt-injection-red-team",
+      "title": "Red-team a RAG system for prompt injection and poisoning",
+      "area": "security",
+      "file": "prompts/security/prompt-injection-red-team.md"
+    },
+    {
+      "id": "security.security-review",
+      "title": "Security review of a RAG system",
+      "area": "security",
+      "file": "prompts/security/security-review.md"
+    },
+    {
+      "id": "vector-database.select-vector-database",
+      "title": "Select a vector database",
+      "area": "vector-database",
+      "file": "prompts/vector-database/select-vector-database.md"
+    }
+  ]
+}

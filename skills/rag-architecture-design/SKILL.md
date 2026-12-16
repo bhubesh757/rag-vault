@@ -168,7 +168,8 @@ Copy it, edit the values, and pass it with `--requirements`.
 The matching prompt for a full written design is `architecture.design-rag-system`:
 
 ```bash
-python3 ../rag-prompt-engineering/scripts/prompt_render.py render architecture.design-rag-system \
+P=../rag-prompt-engineering/scripts   # prompt_render.py belongs to rag-prompt-engineering
+python3 $P/prompt_render.py render architecture.design-rag-system \
   --var document_count=50000 --var document_formats="PDF, DOCX" --var queries_per_day=20000 \
   --var cloud_provider=AWS --var vector_database=undecided --var llm_provider=OpenAI
 ```

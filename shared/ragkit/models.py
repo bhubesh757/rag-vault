@@ -83,6 +83,139 @@ class IngestReport(BaseModel):
     seconds: float = 0.0
 
 
+# ---------------------------------------------------------------- evaluation
+class RetrievalReport(BaseModel):
+    """Mean retrieval metrics over a set of cases (``evaluate_retrieval``)."""
+
+    k: int
+    n: int = 0
+    recall: float = 0.0
+    precision: float = 0.0
+    mrr: float = 0.0
+    ndcg: float = 0.0
+    hit_rate: float = 0.0
+    per_case: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class EvalCaseResult(BaseModel):
+    """Metrics for one evaluation question."""
+
+    question: str
+    answer: str = ""
+    ground_truth: str = ""
+    retrieved: list[str] = Field(default_factory=list)
+    relevant: list[str] = Field(default_factory=list)
+    metrics: dict[str, float] = Field(default_factory=dict)
+    hallucinations: list[str] = Field(default_factory=list)
+    latency_ms: float = 0.0
+    input_tokens: int = 0
+    output_tokens: int = 0
+    cost_usd: float = 0.0
+    error: str | None = None
+
+
+class EvalReport(BaseModel):
+    """Aggregated evaluation of a pipeline on a dataset (``run_eval``).
+
+    ``metrics`` holds means (``recall@k``, ``precision@k``, ``mrr``, ``ndcg@k``,
+    ``hit_rate@k``, ``faithfulness``, ``answer_relevancy``, ``context_precision``,
+    ``context_recall``, ``citation_correctness``, ``answer_correctness``,
+    ``hallucination_rate``, ``idk_rate``); ``latency`` holds ``p50_ms``/``p95_ms``/
+    ``p99_ms``/``mean_ms``; ``cost`` holds token totals and ``cost_per_query_usd``.
+    """
+
+    name: str = "run"
+    n: int = 0
+    k: int = 5
+    metrics: dict[str, float] = Field(default_factory=dict)
+    latency: dict[str, float] = Field(default_factory=dict)
+    cost: dict[str, float] = Field(default_factory=dict)
+    cases: list[EvalCaseResult] = Field(default_factory=list)
+    config: dict[str, Any] = Field(default_factory=dict)
+    created_at: str = ""
+
+    def flat(self) -> dict[str, float]:
+        """Every number in one dict (metrics, latency and cost), as used by threshold gates."""
+        return {**self.metrics, **self.latency, **self.cost}
+
+
+class ThresholdResult(BaseModel):
+    """Outcome of a regression gate (``check_thresholds``)."""
+
+    passed: bool
+    failures: list[str] = Field(default_factory=list)
+    checked: dict[str, dict[str, Any]] = Field(default_factory=dict)
+
+    def __bool__(self) -> bool:
+        return self.passed
+
+
+# ---------------------------------------------------------------- knowledge graph
+class Entity(BaseModel):
+    """A named entity found in text."""
+
+    name: str
+    type: str = "entity"
+    start: int = -1
+    end: int = -1
+
+
+class Relation(BaseModel):
+    """A (source) -[relation]-> (target) triple with the sentence it came from."""
+
+    source: str
+    relation: str
+    target: str
+    evidence: str = ""
+    doc_id: str | None = None
+    chunk_id: str | None = None
+
+
+# ---------------------------------------------------------------- serving API
+class QueryRequest(BaseModel):
+    """Body of ``POST /v1/query`` and ``/v1/query/stream``. Tenant and groups come from the API key."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    question: str = Field(..., min_length=1, max_length=4000)
+    k: int | None = Field(None, gt=0, le=50)
+    filter: dict[str, Any] | None = None
+    namespace: str = Field("default", min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_.\-]+$")
+
+
+class IngestDocument(BaseModel):
+    """A document sent to ``POST /v1/ingest``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str | None = Field(None, max_length=128, pattern=r"^[A-Za-z0-9_.\-]+$")
+    text: str = Field(..., min_length=1)
+    source: str = Field(..., min_length=1, max_length=512)
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+
+class IngestRequest(BaseModel):
+    """Body of ``POST /v1/ingest``."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    documents: list[IngestDocument] = Field(..., min_length=1, max_length=1000)
+    namespace: str = Field("default", min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_.\-]+$")
+
+
+class Job(BaseModel):
+    """Status of a background ingestion job."""
+
+    id: str
+    status: Literal["queued", "running", "done", "failed"] = "queued"
+    tenant: str | None = None
+    created_at: float = 0.0
+    started_at: float | None = None
+    finished_at: float | None = None
+    result: dict[str, Any] | None = None
+    error: str | None = None
+
+
 # ---------------------------------------------------------------- configuration
 class _Cfg(BaseModel):
     model_config = ConfigDict(extra="forbid")

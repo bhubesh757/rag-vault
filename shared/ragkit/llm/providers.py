@@ -100,15 +100,15 @@ class AzureOpenAIChat(OpenAIChat):
 class AnthropicChat(LLM):
     """Anthropic Messages API (``POST /v1/messages``) over raw HTTP.
 
-    Default model ``claude-opus-5-5`` (override with ``ANTHROPIC_MODEL``). Current
-    models think adaptively and count thinking against ``max_tokens``, so a floor of
-    ``min_max_tokens`` is applied; ``effort`` maps to ``output_config.effort``.
+    Default model ``claude-opus-5-5`` (override with ``ANTHROPIC_MODEL``). ``max_tokens``
+    is sent exactly as given; current models can count thinking against it, so pass
+    ``min_max_tokens`` (e.g. 4096) to apply a floor. ``effort`` maps to ``output_config.effort``.
     """
 
     API_VERSION = "2023-06-01"
 
     def __init__(self, model: str | None = None, *, api_key: str | None = None, base_url: str | None = None,
-                 timeout: float = 300, effort: str | None = None, min_max_tokens: int = 4096) -> None:
+                 timeout: float = 300, effort: str | None = None, min_max_tokens: int = 0) -> None:
         self.model = model or os.environ.get("ANTHROPIC_MODEL", "claude-opus-5-5")
         self.name = f"anthropic/{self.model}"
         self._key = api_key or os.environ.get("ANTHROPIC_API_KEY")
@@ -152,3 +152,9 @@ class AnthropicChat(LLM):
                     yield delta.get("text", "")
             elif ev.get("type") == "error":
                 raise ProviderError(str(ev.get("error"))[:300])
+
+
+def get_llm(name: Any = "mock", **kw: Any) -> LLM:
+    """Build an LLM by name (``mock``, ``openai``, ``azure``, ``anthropic``); see :func:`ragkit.llm.get_llm`."""
+    from . import get_llm as _get_llm
+    return _get_llm(name, **kw)

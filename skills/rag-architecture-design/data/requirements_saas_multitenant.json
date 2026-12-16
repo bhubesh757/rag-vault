@@ -1,0 +1,14 @@
+{
+  "name": "Customer-facing support copilot (SaaS)",
+  "documents": 4000,
+  "avg_pages": 6,
+  "formats": ["md", "html"],
+  "queries_per_day": 60000,
+  "latency_p95_ms": 1200,
+  "multi_tenant": true,
+  "tenants": 300,
+  "streaming_answers": true,
+  "self_hosted": true,
+  "cloud": "azure",
+  "budget_usd_month": 8000
+}

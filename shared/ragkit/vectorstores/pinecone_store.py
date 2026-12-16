@@ -72,9 +72,16 @@ class PineconeStore(VectorStore):
         for k, v in md.items():
             if k.endswith("__json"):
                 meta[k[:-6]] = json.loads(v)
-        return Chunk(id=cid, doc_id=md.get("_doc_id", ""), text=md.get("_text", ""), index=int(md.get("_index", 0)),
-                     start=int(md.get("_start", 0)), end=int(md.get("_end", 0)), parent_id=md.get("_parent_id") or None,
-                     metadata=meta)
+        def field(name: str, default: Any) -> Any:
+            # ragkit writes "_text" etc.; indexes filled by other tools often use plain "text"
+            return md.get(f"_{name}", md.get(name, default))
+
+        for plain in ("text", "index", "start", "end", "parent_id"):
+            if f"_{plain}" not in md:
+                meta.pop(plain, None)
+        return Chunk(id=cid, doc_id=str(field("doc_id", cid.split("#")[0])), text=str(field("text", "")),
+                     index=int(field("index", 0)), start=int(field("start", 0)), end=int(field("end", 0)),
+                     parent_id=field("parent_id", None) or None, metadata=meta)
 
     def upsert(self, chunks: list[Chunk], vectors: list[list[float]], namespace: str = "default") -> int:
         self._check(chunks, vectors)
@@ -123,11 +130,13 @@ class PineconeStore(VectorStore):
         res = self._idx().query(vector=list(map(float, vector)), top_k=k, filter=self._filter(flt),
                                 namespace=namespace, include_metadata=True)
         out = []
-        for m in res.matches:
-            c = self._chunk(m.id, dict(m.metadata or {}))
+        matches = res.get("matches", []) if isinstance(res, dict) else getattr(res, "matches", None) or []
+        for m in matches:
+            get = m.get if isinstance(m, dict) else (lambda key, d=None, _m=m: getattr(_m, key, d))
+            c = self._chunk(str(get("id")), dict(get("metadata") or {}))
             if flt and not matches_filter(c.metadata, flt):
                 continue
-            out.append(hit(c, float(m.score), len(out)))
+            out.append(hit(c, float(get("score", 0.0) or 0.0), len(out)))
         return out
 
     def count(self, namespace: str = "default") -> int:

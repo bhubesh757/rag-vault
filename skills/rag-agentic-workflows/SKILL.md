@@ -21,6 +21,11 @@ latency of a fixed pipeline, so use the least autonomy that answers the question
 Not for single-fact Q&A: a fixed Advanced/Hybrid pipeline is faster, cheaper and
 easier to test.
 
+> **Design first for architecture requests.** When asked to design or build a whole RAG
+> system, follow the 12-step flow in `rag-architecture-design` (requirements -> pattern ->
+> Mermaid diagram -> components -> data flow -> tech choices -> trade-offs -> structure ->
+> implement -> test -> evaluate -> improve) before writing code. This skill fills in steps 2, 6 and 9 when the pattern is Agentic RAG.
+
 ## Autonomy ladder
 
 | Level | Shape | Use when |
@@ -115,13 +120,13 @@ Run from this skill's folder. `--mock` needs no API key; LangGraph is optional.
 
 ```bash
 # Run the agentic graph on a question
-python3 scripts/agentic_rag.py --docs data/ "Compare the refund policy with the warranty terms" --mock
+python3 scripts/agentic_rag.py --docs ../../shared/sample_corpus "Compare the refund policy with the warranty terms" --mock
 
 # Checkpoint a run under a thread id, then resume or inspect it with the same id
-python3 scripts/agentic_rag.py --docs data/ "What changed in the security policy?" --mock --checkpoint runs/cp.db --thread t1
+python3 scripts/agentic_rag.py --docs ../../shared/sample_corpus "What changed in the security policy?" --mock --checkpoint runs/cp.db --thread t1
 
 # Require human approval before the answer is released
-python3 scripts/agentic_rag.py --docs data/ "Draft a reply to the customer about the outage" --mock --checkpoint runs/cp.db --thread t2 --approve
+python3 scripts/agentic_rag.py --docs ../../shared/sample_corpus "Draft a reply to the customer about the outage" --mock --checkpoint runs/cp.db --thread t2 --approve
 ```
 
 Library use:

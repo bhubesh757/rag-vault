@@ -55,6 +55,16 @@ class IsolationReport(BaseModel):
     per_tenant_hits: dict[str, int] = Field(default_factory=dict)
 
 
+def _store_dim(store: Any, namespace: str) -> int | None:
+    """Vector width held by ``store`` in ``namespace`` (None when unknown or empty)."""
+    try:
+        for _chunk, vec in store.export(namespace):
+            return len(vec)
+    except Exception:  # noqa: BLE001 - not every backend can export
+        return None
+    return None
+
+
 def assert_tenant_isolation(store: Any, tenants: list[str], embedder: Any = None, queries: list[str] | None = None,
                             namespace: str = "default", k: int = 10, raise_on_leak: bool = False) -> IsolationReport:
     """Query as each tenant and verify every hit belongs to that tenant.
@@ -64,7 +74,7 @@ def assert_tenant_isolation(store: Any, tenants: list[str], embedder: Any = None
     """
     from ..embeddings.base import HashEmbedder
 
-    emb = embedder or HashEmbedder()
+    emb = embedder or HashEmbedder(dim=_store_dim(store, namespace) or 256)
     all_chunks = store.chunks(namespace)
     leaks: list[dict[str, Any]] = []
     per: dict[str, int] = {}

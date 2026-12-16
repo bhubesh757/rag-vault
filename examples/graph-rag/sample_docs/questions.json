@@ -1,0 +1,7 @@
+[
+  {"question": "Who is the CEO of the company that acquired Helix Sensors?", "expect": "Maya Chen", "hops": 2},
+  {"question": "Where is the company that makes the Helix Vision Module located?", "expect": "Pune", "hops": 2},
+  {"question": "Who does the CTO of Northwind Robotics report to?", "expect": "Maya Chen", "hops": 2},
+  {"question": "Where is the partner of Northwind Robotics headquartered?", "expect": "Rotterdam", "hops": 2},
+  {"question": "Where is Helix Sensors located?", "expect": "Pune", "hops": 1}
+]

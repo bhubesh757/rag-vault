@@ -94,6 +94,41 @@ def _windows(spans: list[Span], size: int, overlap: int) -> list[Span]:
     return out
 
 
+_FENCE = re.compile(r"(?ms)^[ \t]*(```|~~~)[^\n]*\n.*?^[ \t]*\1[ \t]*$")
+_TABLE_ROW = re.compile(r"(?m)^[ \t]*\|.*\|[ \t]*$")
+
+
+def protected_spans(text: str, start: int = 0, end: int | None = None) -> list[Span]:
+    """Spans that must never be split: fenced code blocks and markdown tables (2+ consecutive ``|`` rows)."""
+    end = len(text) if end is None else end
+    spans = [(m.start(), m.end()) for m in _FENCE.finditer(text, start, end)]
+    rows = [(m.start(), m.end()) for m in _TABLE_ROW.finditer(text, start, end)
+            if not any(s <= m.start() < e for s, e in spans)]
+    i = 0
+    while i < len(rows):
+        j = i
+        while j + 1 < len(rows) and text[rows[j][1]:rows[j + 1][0]] == "\n":
+            j += 1
+        if j > i:
+            spans.append((rows[i][0], rows[j][1]))
+        i = j + 1
+    return sorted(spans)
+
+
+def _split_protected(text: str, start: int, end: int, size: int, seps: list[str]) -> list[Span]:
+    """Like ``_split_recursive`` but code fences and tables stay whole (even when larger than ``size``)."""
+    out: list[Span] = []
+    pos = start
+    for s, e in protected_spans(text, start, end):
+        if s > pos:
+            out.extend(_split_recursive(text, pos, s, size, seps))
+        out.append((s, e))
+        pos = e
+    if pos < end:
+        out.extend(_split_recursive(text, pos, end, size, seps))
+    return [sp for sp in out if sp[1] > sp[0]]
+
+
 # ---------------------------------------------------------------- strategies
 def fixed(doc: Document, size: int = 500, overlap: int = 50, **_: Any) -> list[Chunk]:
     """Fixed-size character windows; ignores word and sentence boundaries."""
@@ -164,12 +199,23 @@ def token(doc: Document, size: int = 256, overlap: int = 32, model: str = "cl100
             if e == len(toks):
                 break
     else:
+        from ..tokens import estimate_tokens
         words = [(m.start(), m.end()) for m in re.finditer(r"\w+|[^\w\s]", doc.text)]
-        for s in range(0, len(words), size - overlap):
-            e = min(s + size, len(words))
+        cost = [estimate_tokens(doc.text[a:b]) for a, b in words]
+        s = 0
+        while s < len(words):
+            e, used = s, 0
+            while e < len(words) and (used + cost[e] <= size or e == s):
+                used += cost[e]
+                e += 1
             spans.append((words[s][0], words[e - 1][1]))
-            if e == len(words):
+            if e >= len(words):
                 break
+            back, nxt = 0, e
+            while nxt - 1 > s and back + cost[nxt - 1] <= overlap:
+                nxt -= 1
+                back += cost[nxt]
+            s = max(nxt, s + 1)
     return _make_chunks(doc, spans, "token")
 
 
@@ -242,7 +288,7 @@ def structure(doc: Document, size: int = 1000, overlap: int = 0, **_: Any) -> li
     spans: list[Span] = []
     extra: list[dict[str, Any]] = []
     for (s, e), path in groups:
-        sub = [(s, e)] if e - s <= size else _windows(_split_recursive(doc.text, s, e, size, DEFAULT_SEPARATORS),
+        sub = [(s, e)] if e - s <= size else _windows(_split_protected(doc.text, s, e, size, DEFAULT_SEPARATORS),
                                                      size, min(overlap, size - 1))
         for sp in sub:
             spans.append(sp)
@@ -274,7 +320,7 @@ def markdown(doc: Document, size: int = 1000, overlap: int = 0, **_: Any) -> lis
             spans.append((s, e))
             extra.append({"section": sect})
         else:
-            for sp in _windows(_split_recursive(doc.text, s, e, size, DEFAULT_SEPARATORS), size, min(overlap, size - 1)):
+            for sp in _windows(_split_protected(doc.text, s, e, size, DEFAULT_SEPARATORS), size, min(overlap, size - 1)):
                 spans.append(sp)
                 extra.append({"section": sect})
     return _make_chunks(doc, spans, "markdown", extra)
@@ -376,14 +422,18 @@ _CODE_BOUNDARY = re.compile(
 
 def code(doc: Document, size: int = 1500, overlap: int = 0, **_: Any) -> list[Chunk]:
     """Split source code at top-level definitions (def/class/function/func) or fenced blocks; oversized units by lines."""
-    starts = sorted({0, *[m.start() for m in _CODE_BOUNDARY.finditer(doc.text)]})
+    fences = [(m.start(), m.end()) for m in _FENCE.finditer(doc.text)]
+    inside = lambda p: any(fs < p < fe for fs, fe in fences)  # noqa: E731
+    bounds = {0, *[m.start() for m in _CODE_BOUNDARY.finditer(doc.text) if not inside(m.start())]}
+    bounds.update(fe for _fs, fe in fences)
+    starts = sorted(b for b in bounds if b < len(doc.text))
     units = [(starts[i], starts[i + 1] if i + 1 < len(starts) else len(doc.text)) for i in range(len(starts))]
     pieces: list[Span] = []
     for s, e in units:
         if e - s <= size:
             pieces.append((s, e))
         else:
-            pieces.extend(_split_recursive(doc.text, s, e, size, ["\n\n", "\n", " "]))
+            pieces.extend(_split_protected(doc.text, s, e, size, ["\n\n", "\n", " "]))
     spans = _windows(pieces, size, min(overlap, size - 1))
     extra = []
     for s, _e in spans:

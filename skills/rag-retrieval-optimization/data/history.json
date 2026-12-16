@@ -1,0 +1,5 @@
+[
+  {"role": "user", "content": "What is the return policy for Northwind Robotics hardware?"},
+  {"role": "assistant", "content": "Unopened hardware can be returned within 30 days of delivery for a full refund."},
+  {"role": "user", "content": "And can I return an Orion AMR that was already unboxed?"}
+]

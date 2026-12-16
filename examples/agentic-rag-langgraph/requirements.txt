@@ -1,0 +1,6 @@
+# The example imports ragkit from ../../shared (or set RAG_VAULT_HOME).
+numpy>=1.24
+pydantic>=2.5
+langgraph>=0.2      # optional: without it the built-in FallbackGraph runs the same nodes
+# optional, for real models
+# openai>=1.30

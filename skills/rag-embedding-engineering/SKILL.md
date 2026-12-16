@@ -18,6 +18,11 @@ comparable.
 - Planning a re-embedding / model migration
 - Estimating embedding cost and vector storage
 
+> **Design first for architecture requests.** When asked to design or build a whole RAG
+> system, follow the 12-step flow in `rag-architecture-design` (requirements -> pattern ->
+> Mermaid diagram -> components -> data flow -> tech choices -> trade-offs -> structure ->
+> implement -> test -> evaluate -> improve) before writing code. This skill fills in steps 6 and 9 for embeddings.
+
 ## Workflow
 
 1. **Constraints first**: data residency, languages, budget, latency for query
@@ -113,16 +118,16 @@ Run from this skill's folder. `--provider mock` works offline with no key.
 
 ```bash
 # Generate embeddings with batching and a cache, write JSONL vectors
-python3 scripts/embedding_generator.py data/ --provider mock --batch 64 --cache runs/emb.db --out runs/vectors.jsonl
+python3 scripts/embedding_generator.py ../../shared/sample_corpus --provider mock --batch 64 --cache runs/emb.db --out runs/vectors.jsonl
 # Second run: served from cache
-python3 scripts/embedding_generator.py data/ --provider mock --batch 64 --cache runs/emb.db --out runs/vectors.jsonl
+python3 scripts/embedding_generator.py ../../shared/sample_corpus --provider mock --batch 64 --cache runs/emb.db --out runs/vectors.jsonl
 # Real providers (keys from environment variables)
-python3 scripts/embedding_generator.py data/ --provider openai --model text-embedding-3-small --cache runs/emb.db
-python3 scripts/embedding_generator.py data/ --provider sentence-transformers --model all-MiniLM-L6-v2
+python3 scripts/embedding_generator.py ../../shared/sample_corpus --provider openai --model text-embedding-3-small --cache runs/emb.db
+python3 scripts/embedding_generator.py ../../shared/sample_corpus --provider sentence-transformers --model all-MiniLM-L6-v2
 
 # Benchmark providers on labelled queries: recall@k, MRR, latency, dims
-python3 scripts/embedding_benchmark.py --providers mock --queries data/queries.jsonl --docs data/ --k 5
-python3 scripts/embedding_benchmark.py --providers mock,sentence-transformers --queries data/queries.jsonl --docs data/ --k 5
+python3 scripts/embedding_benchmark.py --providers mock --queries data/queries.jsonl --docs ../../shared/sample_corpus --k 5
+python3 scripts/embedding_benchmark.py --providers mock,sentence-transformers --queries data/queries.jsonl --docs ../../shared/sample_corpus --k 5
 ```
 
 Library use:

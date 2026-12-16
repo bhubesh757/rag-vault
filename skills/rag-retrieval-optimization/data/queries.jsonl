@@ -1,0 +1,8 @@
+{"question": "How long do customers have to return unopened hardware?", "gold_chunk_sources": ["refund_policy.md"], "answer_contains": "unopened hardware"}
+{"question": "What restocking fee applies to opened hardware?", "gold_chunk_sources": ["refund_policy.md"], "answer_contains": "restocking fee"}
+{"question": "How many items per hour can the Atlas Picker pick?", "gold_chunk_sources": ["products.md"]}
+{"question": "What is the list price of the Orion AMR?", "gold_chunk_sources": ["pricing.csv"]}
+{"question": "How long is robot telemetry retained?", "gold_chunk_sources": ["security_policy.html"], "answer_contains": "telemetry"}
+{"question": "Who does Diego Alvarez report to?", "gold_chunk_sources": ["org_chart.md"]}
+{"question": "What severity is a fleet outage affecting a customer site?", "gold_chunk_sources": ["incident_runbook.md"]}
+{"question": "How do I reset an Orion AMR?", "gold_chunk_sources": ["support_faq.json"]}

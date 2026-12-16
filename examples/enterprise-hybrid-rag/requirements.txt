@@ -1,0 +1,9 @@
+# The example imports ragkit from ../../shared (or set RAG_VAULT_HOME).
+numpy>=1.24
+pydantic>=2.5
+fastapi>=0.110
+httpx>=0.27        # fastapi.testclient
+uvicorn>=0.29      # --serve
+# optional, for real models
+# openai>=1.30
+# sentence-transformers>=2.7   # cross-encoder reranking

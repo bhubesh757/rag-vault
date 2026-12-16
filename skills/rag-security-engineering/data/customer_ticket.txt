@@ -1,0 +1,8 @@
+Support ticket 4471 (synthetic test data, not a real person)
+
+Customer: Jane Example
+Email: jane.example@example.com
+Phone: +1 555 010 2345
+SSN on file: 123-45-6789
+
+Issue: Orion AMR shows a battery error after the firmware update.

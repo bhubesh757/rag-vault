@@ -1,0 +1,6 @@
+{
+  "chunking": {"strategy": "recursive", "size": 500, "overlap": 50, "contextual_headers": true},
+  "embedding": {"provider": "mock"},
+  "retrieval": {"mode": "hybrid", "k": 5, "candidates": 20, "fusion": "rrf", "rerank": "lexical"},
+  "generation": {"provider": "mock"}
+}

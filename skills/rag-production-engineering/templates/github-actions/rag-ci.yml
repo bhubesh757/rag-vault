@@ -1,0 +1,62 @@
+# Copy to .github/workflows/rag-ci.yml. Runs unit tests, the CLI self-test (mock mode, no keys),
+# the security scan and the evaluation gate, then builds and pushes the image on main.
+name: rag-ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-optional.txt || pip install -r requirements.txt
+      - name: Unit tests + every CLI in mock mode
+        run: python tests/selftest.py
+      - name: Security scan of the knowledge base (fails on high findings)
+        run: python skills/rag-security-engineering/scripts/rag_security_scan.py shared/sample_corpus
+      - name: Tenant isolation
+        run: python skills/rag-security-engineering/scripts/tenant_isolation_test.py --backend memory
+      - name: Evaluation gate (fails when metrics drop below thresholds)
+        run: >
+          python skills/rag-evaluation-benchmarking/scripts/rag_evaluator.py
+          --docs shared/sample_corpus --dataset shared/sample_corpus/eval.jsonl --mock
+          --thresholds skills/rag-evaluation-benchmarking/data/thresholds.json --out eval-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report-${{ matrix.python }}
+          path: eval-report.json
+
+  image:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: skills/rag-production-engineering/templates/Dockerfile
+          push: true
+          tags: ghcr.io/${{ github.repository }}/rag-api:${{ github.sha }}

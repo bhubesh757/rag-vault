@@ -1,0 +1,10 @@
+{
+  "tenant": "northwind",
+  "sources": [
+    {"path": "sources/hr", "department": "hr", "source_system": "sharepoint", "acl": ["hr"]},
+    {"path": "sources/hr/leave_policy.md", "department": "hr", "source_system": "sharepoint", "acl": ["all"]},
+    {"path": "sources/engineering", "department": "engineering", "source_system": "confluence", "acl": ["engineering", "support"]},
+    {"path": "sources/sales", "department": "sales", "source_system": "salesforce", "acl": ["sales"]},
+    {"path": "sources/support", "department": "support", "source_system": "zendesk", "acl": ["all"]}
+  ]
+}

@@ -19,6 +19,11 @@ you can prototype on `memory`, benchmark candidates, and switch with configurati
 - Benchmarking insert throughput, search latency and recall
 - Filtered queries return fewer than k results, or results from the wrong tenant
 
+> **Design first for architecture requests.** When asked to design or build a whole RAG
+> system, follow the 12-step flow in `rag-architecture-design` (requirements -> pattern ->
+> Mermaid diagram -> components -> data flow -> tech choices -> trade-offs -> structure ->
+> implement -> test -> evaluate -> improve) before writing code. This skill fills in steps 6 and 9 for the vector store.
+
 ## Workflow
 
 1. **Size it**: vectors x dims x 4 bytes, x 1.5-2 for HNSW, x replicas
@@ -69,8 +74,8 @@ Namespaces are fully isolated: a search in one namespace never sees another.
 | Collection per tenant | Physical | Large or regulated tenants, per-tenant backup/delete |
 
 Whatever the method, the tenant comes from the authenticated identity and is
-added by the server, never from the request body. Test it with
-`rag-security-engineering/scripts/tenant_isolation_test.py`.
+added by the server, never from the request body. Test it with the
+`tenant_isolation_test.py` tool of the `rag-security-engineering` skill.
 
 ## Index tuning defaults
 
@@ -111,7 +116,7 @@ the `pip install` line (exit 3) when their client is missing.
 
 ```bash
 # Index a folder (load, chunk, mock-embed, upsert), then search, count, delete
-python3 scripts/vector_store.py --backend memory --path runs/index.json index data/
+python3 scripts/vector_store.py --backend memory --path runs/index.json index ../../shared/sample_corpus
 python3 scripts/vector_store.py --backend memory --path runs/index.json search "refund window"
 python3 scripts/vector_store.py --backend memory --path runs/index.json search "refund window" --filter tenant=acme --namespace default
 python3 scripts/vector_store.py --backend memory --path runs/index.json count

@@ -1,0 +1,27 @@
+[
+  {
+    "question": "What does ERR-4012 mean?",
+    "expect": "expired",
+    "strategy": "keyword"
+  },
+  {
+    "question": "How long is the refund window and who approves refund exceptions?",
+    "expect": "30 days",
+    "strategy": "hybrid"
+  },
+  {
+    "question": "What uptime does the Enterprise plan guarantee?",
+    "expect": "99.95%",
+    "strategy": "hybrid"
+  },
+  {
+    "question": "How long can deleted projects be restored?",
+    "expect": "14 days",
+    "strategy": "hybrid"
+  },
+  {
+    "question": "wifi password?",
+    "expect": "know based on",
+    "strategy": "hyde"
+  }
+]

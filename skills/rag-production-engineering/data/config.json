@@ -1,0 +1,12 @@
+{
+  "chunking": {"strategy": "recursive", "size": 500, "overlap": 50, "contextual_headers": true},
+  "embedding": {"provider": "mock", "model": null, "batch_size": 64, "cache_path": null},
+  "store": {"backend": "memory", "path": null, "collection": "northwind"},
+  "retrieval": {"mode": "hybrid", "k": 5, "candidates": 20, "fusion": "rrf", "rerank": "lexical",
+                "query_rewrite": false, "multi_query": 0, "max_context_tokens": 2000, "compress": false,
+                "expand_parents": true, "min_score": 0.0},
+  "generation": {"provider": "mock", "model": null, "max_tokens": 400,
+                 "prices": {"gpt-4o-mini": [0.00015, 0.0006], "claude-sonnet": [0.003, 0.015]}},
+  "security": {"scan_injection": true, "quarantine_injection": true, "block_query_injection": true,
+               "redact_pii": false, "source_allowlist": [], "default_acl": ["all"], "audit_log": null}
+}

@@ -1,0 +1,8 @@
+{
+  "recall@5": 0.95,
+  "faithfulness": 0.95,
+  "citation_correctness": 0.9,
+  "hallucination_rate": {"max": 0.05},
+  "p95_ms": {"max": 1500},
+  "cost_per_query_usd": {"max": 0.01}
+}

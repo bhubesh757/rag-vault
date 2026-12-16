@@ -18,6 +18,11 @@ measure Recall@k and MRR, keep or revert.
 - Context is long, repetitive or noisy; costs are high
 - Adding hybrid search, reranking, query rewriting or contextual retrieval
 
+> **Design first for architecture requests.** When asked to design or build a whole RAG
+> system, follow the 12-step flow in `rag-architecture-design` (requirements -> pattern ->
+> Mermaid diagram -> components -> data flow -> tech choices -> trade-offs -> structure ->
+> implement -> test -> evaluate -> improve) before writing code. This skill fills in steps 6, 9 and 11 for retrieval.
+
 ## The query path
 
 ```mermaid
@@ -94,16 +99,16 @@ Run from this skill's folder. Everything works offline with the mock embedder.
 
 ```bash
 # Single retriever
-python3 scripts/retriever.py --docs data/ "refund window for annual plans" --mode dense
-python3 scripts/retriever.py --docs data/ "E-1043" --mode bm25
+python3 scripts/retriever.py --docs ../../shared/sample_corpus "refund window for annual plans" --mode dense
+python3 scripts/retriever.py --docs ../../shared/sample_corpus "E-1043" --mode bm25
 
 # Hybrid with RRF or weighted fusion, optional metadata filter
-python3 scripts/hybrid_search.py --docs data/ "refund window for annual plans" --fusion rrf
-python3 scripts/hybrid_search.py --docs data/ "refund window" --fusion weighted --filter format=md
+python3 scripts/hybrid_search.py --docs ../../shared/sample_corpus "refund window for annual plans" --fusion rrf
+python3 scripts/hybrid_search.py --docs ../../shared/sample_corpus "refund window" --fusion weighted --filter format=md
 
 # Rerank a larger candidate set
-python3 scripts/reranker.py --docs data/ "how long do refunds take" --reranker lexical --candidates 30 --top 5
-python3 scripts/reranker.py --docs data/ "how long do refunds take" --reranker cross-encoder --candidates 30 --top 5
+python3 scripts/reranker.py --docs ../../shared/sample_corpus "how long do refunds take" --reranker lexical --candidates 30 --top 5
+python3 scripts/reranker.py --docs ../../shared/sample_corpus "how long do refunds take" --reranker cross-encoder --candidates 30 --top 5
 
 # Query transformations (heuristic offline; --mock uses the mock LLM)
 python3 scripts/query_rewriter.py "and for annual plans?" --history data/history.json --mode rewrite
@@ -112,11 +117,11 @@ python3 scripts/query_rewriter.py "robot arm overheating" --mode multi --mock
 python3 scripts/query_rewriter.py "robot arm overheating" --mode hyde --mock
 
 # Context the model will see, with token count
-python3 scripts/context_builder.py --docs data/ "What is the refund window?" --max-tokens 1500
-python3 scripts/context_builder.py --docs data/ "What is the refund window?" --max-tokens 800 --compress
+python3 scripts/context_builder.py --docs ../../shared/sample_corpus "What is the refund window?" --max-tokens 1500
+python3 scripts/context_builder.py --docs ../../shared/sample_corpus "What is the refund window?" --max-tokens 800 --compress
 
 # Where did the gold chunk get lost? (per query, per retriever)
-python3 scripts/retrieval_debugger.py --docs data/ --queries data/queries.jsonl
+python3 scripts/retrieval_debugger.py --docs ../../shared/sample_corpus --queries data/queries.jsonl
 ```
 
 Library use:

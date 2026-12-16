@@ -1,0 +1,12 @@
+{
+  "name": "Supplier and org relationship research assistant",
+  "documents": 800,
+  "avg_pages": 20,
+  "formats": ["pdf", "md"],
+  "queries_per_day": 300,
+  "multi_hop": true,
+  "relationships": true,
+  "multi_step": true,
+  "existing_postgres": true,
+  "budget_usd_month": 1500
+}

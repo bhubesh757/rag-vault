@@ -1,0 +1,49 @@
+{
+  "rules": [
+    {
+      "name": "HighLatencyP95",
+      "metric": "p95_ms",
+      "op": ">",
+      "threshold": 3000,
+      "severity": "warning",
+      "min_requests": 20,
+      "description": "p95 latency above 3 s for the window"
+    },
+    {
+      "name": "HighErrorRate",
+      "metric": "error_rate",
+      "op": ">",
+      "threshold": 0.02,
+      "severity": "critical",
+      "min_requests": 20,
+      "description": "more than 2% of requests return 5xx"
+    },
+    {
+      "name": "HighNoAnswerRate",
+      "metric": "no_answer_rate",
+      "op": ">",
+      "threshold": 0.25,
+      "severity": "warning",
+      "min_requests": 20,
+      "description": "over 25% 'I don't know' answers: retrieval regression, missing documents or ACL misconfiguration"
+    },
+    {
+      "name": "LowCacheHitRate",
+      "metric": "cache_hit_rate",
+      "op": "<",
+      "threshold": 0.1,
+      "severity": "info",
+      "min_requests": 50,
+      "description": "cache hit rate below 10%: check the cache key and TTL"
+    },
+    {
+      "name": "CostBudget",
+      "metric": "cost_usd",
+      "op": ">",
+      "threshold": 5.0,
+      "severity": "warning",
+      "min_requests": 1,
+      "description": "spend in the window above the 5 USD budget"
+    }
+  ]
+}

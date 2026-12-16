@@ -22,6 +22,11 @@ Two kinds of prompts matter in a RAG project:
 - You want a vetted prompt for a RAG engineering task (design, debug, review...)
 - Adding or validating prompts in the library
 
+> **Design first for architecture requests.** When asked to design or build a whole RAG
+> system, follow the 12-step flow in `rag-architecture-design` (requirements -> pattern ->
+> Mermaid diagram -> components -> data flow -> tech choices -> trade-offs -> structure ->
+> implement -> test -> evaluate -> improve) before writing code. This skill fills in steps 6 and 9 for prompts and citations.
+
 ## Runtime answer prompt: the rules
 
 | Rule | Why | How |

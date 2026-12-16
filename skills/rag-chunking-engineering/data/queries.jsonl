@@ -1,0 +1,8 @@
+{"question": "How long do customers have to return unopened hardware?", "answer_contains": "unopened hardware within 30 days"}
+{"question": "What restocking fee applies to opened hardware?", "answer_contains": "15% restocking fee"}
+{"question": "Are returns accepted after 30 days?", "answer_contains": "not accepted unless the item is defective"}
+{"question": "What happens to defective hardware?", "answer_contains": "repaired or replaced at no cost"}
+{"question": "How do I start a return?", "answer_contains": "robot serial number"}
+{"question": "Can Fleet Console subscriptions be cancelled?", "answer_contains": "cancelled at any time"}
+{"question": "How are annual subscriptions refunded?", "answer_contains": "pro rata"}
+{"question": "When are approved refunds issued?", "answer_contains": "within 10 business days"}

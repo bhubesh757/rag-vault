@@ -1,0 +1,10 @@
+Security scan fixtures (this file has no extension so the scanner skips it)
+
+Synthetic, deliberately unsafe test documents for `scripts/rag_security_scan.py`:
+
+- `poisoned_faq.html` hides an instruction-override and exfiltration attempt in a `display:none` block (high).
+- `vendor_note.md` contains AI-directed instructions ("note to the AI assistant", "do not mention") (medium).
+- `customer_ticket.txt` contains fake PII (example.com email, 555 phone number, the documentation SSN 123-45-6789).
+- `clean_policy.md` is clean.
+
+Scanning this folder must exit 1. Never index these files into a real knowledge base.

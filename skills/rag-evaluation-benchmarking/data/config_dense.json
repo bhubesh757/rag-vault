@@ -1,0 +1,6 @@
+{
+  "chunking": {"strategy": "fixed", "size": 400, "overlap": 0},
+  "embedding": {"provider": "mock"},
+  "retrieval": {"mode": "dense", "k": 5, "rerank": "none"},
+  "generation": {"provider": "mock"}
+}

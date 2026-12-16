@@ -18,6 +18,11 @@ candidate from the document structure and the question types, then measure.
 - Comparing strategies with numbers before re-indexing
 - Estimating chunk counts, tokens and embedding cost
 
+> **Design first for architecture requests.** When asked to design or build a whole RAG
+> system, follow the 12-step flow in `rag-architecture-design` (requirements -> pattern ->
+> Mermaid diagram -> components -> data flow -> tech choices -> trade-offs -> structure ->
+> implement -> test -> evaluate -> improve) before writing code. This skill fills in steps 6 and 9 for chunking.
+
 ## Workflow
 
 1. **Look at the documents**: structure (headings, tables, code), average length,
@@ -101,18 +106,18 @@ Run from this skill's folder.
 ```bash
 # List strategies, then chunk a file
 python3 scripts/chunking_engine.py --list
-python3 scripts/chunking_engine.py data/sample.md --strategy markdown
-python3 scripts/chunking_engine.py data/sample.md --strategy recursive --size 500 --overlap 50 --json
+python3 scripts/chunking_engine.py ../../shared/sample_corpus/refund_policy.md --strategy markdown
+python3 scripts/chunking_engine.py ../../shared/sample_corpus/refund_policy.md --strategy recursive --size 500 --overlap 50 --json
 
 # See the boundaries (terminal, or colour-coded HTML)
-python3 scripts/chunk_visualizer.py data/sample.md --strategy recursive
-python3 scripts/chunk_visualizer.py data/sample.md --strategy parent_child --html runs/chunks.html
+python3 scripts/chunk_visualizer.py ../../shared/sample_corpus/refund_policy.md --strategy recursive
+python3 scripts/chunk_visualizer.py ../../shared/sample_corpus/refund_policy.md --strategy parent_child --html runs/chunks.html
 
 # Token counts and embedding cost for a corpus
-python3 scripts/token_analyzer.py data/ --model cl100k_base --price-per-1k 0.0001
+python3 scripts/token_analyzer.py ../../shared/sample_corpus --model cl100k_base --price-per-1k 0.0001
 
 # Compare strategies: stats, overlap and recall@k on labelled queries
-python3 scripts/chunk_compare.py data/sample.md --strategies fixed,recursive,markdown --queries data/queries.jsonl --k 5
+python3 scripts/chunk_compare.py ../../shared/sample_corpus/refund_policy.md --strategies fixed,recursive,markdown --queries data/queries.jsonl --k 5
 ```
 
 `queries.jsonl` lines look like `{"query": "...", "answer_contains": "..."}`; a

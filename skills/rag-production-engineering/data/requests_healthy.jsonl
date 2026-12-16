@@ -1,0 +1,120 @@
+{"ts": "2026-12-15T10:00:00Z", "path": "/v1/query", "status": 200, "latency_ms": 1509.1, "tokens": 897, "cost_usd": 0.002243, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:01Z", "path": "/v1/query", "status": 200, "latency_ms": 643.0, "tokens": 607, "cost_usd": 0.001518, "no_answer": true, "cache_hit": true}
+{"ts": "2026-12-15T10:00:02Z", "path": "/v1/query", "status": 200, "latency_ms": 740.5, "tokens": 892, "cost_usd": 0.00223, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:03Z", "path": "/v1/query", "status": 200, "latency_ms": 374.4, "tokens": 982, "cost_usd": 0.002455, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:04Z", "path": "/v1/query", "status": 200, "latency_ms": 871.7, "tokens": 967, "cost_usd": 0.002418, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:05Z", "path": "/v1/query", "status": 200, "latency_ms": 353.3, "tokens": 450, "cost_usd": 0.001125, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:06Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 668.0, "tokens": 893, "cost_usd": 0.002233, "no_answer": false}
+{"ts": "2026-12-15T10:00:07Z", "path": "/v1/query", "status": 200, "latency_ms": 978.1, "tokens": 1084, "cost_usd": 0.00271, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:08Z", "path": "/v1/query", "status": 200, "latency_ms": 1106.7, "tokens": 1062, "cost_usd": 0.002655, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:09Z", "path": "/v1/query", "status": 200, "latency_ms": 649.6, "tokens": 1008, "cost_usd": 0.00252, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:10Z", "path": "/v1/ingest", "status": 200, "latency_ms": 487.8, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:00:11Z", "path": "/v1/ingest", "status": 200, "latency_ms": 889.5, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:00:12Z", "path": "/v1/query", "status": 200, "latency_ms": 674.7, "tokens": 1042, "cost_usd": 0.002605, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:13Z", "path": "/v1/query", "status": 200, "latency_ms": 666.8, "tokens": 942, "cost_usd": 0.002355, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:14Z", "path": "/v1/ingest", "status": 200, "latency_ms": 1364.9, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:00:15Z", "path": "/v1/query", "status": 200, "latency_ms": 678.6, "tokens": 1161, "cost_usd": 0.002903, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:16Z", "path": "/v1/query", "status": 200, "latency_ms": 827.5, "tokens": 779, "cost_usd": 0.001948, "no_answer": true, "cache_hit": true}
+{"ts": "2026-12-15T10:00:17Z", "path": "/v1/query", "status": 200, "latency_ms": 621.9, "tokens": 905, "cost_usd": 0.002263, "no_answer": true, "cache_hit": false}
+{"ts": "2026-12-15T10:00:18Z", "path": "/v1/query", "status": 200, "latency_ms": 463.9, "tokens": 669, "cost_usd": 0.001673, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:19Z", "path": "/v1/query", "status": 200, "latency_ms": 714.3, "tokens": 615, "cost_usd": 0.001538, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:20Z", "path": "/v1/query", "status": 200, "latency_ms": 708.5, "tokens": 906, "cost_usd": 0.002265, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:21Z", "path": "/v1/query", "status": 200, "latency_ms": 536.5, "tokens": 955, "cost_usd": 0.002388, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:22Z", "path": "/v1/query", "status": 200, "latency_ms": 443.5, "tokens": 1217, "cost_usd": 0.003043, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:23Z", "path": "/v1/query", "status": 200, "latency_ms": 621.7, "tokens": 683, "cost_usd": 0.001708, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:24Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 1443.1, "tokens": 603, "cost_usd": 0.001508, "no_answer": false}
+{"ts": "2026-12-15T10:00:25Z", "path": "/v1/query", "status": 200, "latency_ms": 628.3, "tokens": 1023, "cost_usd": 0.002558, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:26Z", "path": "/v1/query", "status": 200, "latency_ms": 1089.1, "tokens": 957, "cost_usd": 0.002393, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:27Z", "path": "/v1/query", "status": 200, "latency_ms": 388.9, "tokens": 910, "cost_usd": 0.002275, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:28Z", "path": "/v1/query", "status": 200, "latency_ms": 1251.2, "tokens": 902, "cost_usd": 0.002255, "no_answer": true, "cache_hit": false}
+{"ts": "2026-12-15T10:00:29Z", "path": "/v1/query", "status": 200, "latency_ms": 821.2, "tokens": 1034, "cost_usd": 0.002585, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:30Z", "path": "/v1/query", "status": 200, "latency_ms": 643.6, "tokens": 957, "cost_usd": 0.002393, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:31Z", "path": "/v1/ingest", "status": 200, "latency_ms": 1277.6, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:00:32Z", "path": "/v1/query", "status": 200, "latency_ms": 744.3, "tokens": 873, "cost_usd": 0.002182, "no_answer": true, "cache_hit": false}
+{"ts": "2026-12-15T10:00:33Z", "path": "/v1/query", "status": 200, "latency_ms": 586.0, "tokens": 820, "cost_usd": 0.00205, "no_answer": true, "cache_hit": true}
+{"ts": "2026-12-15T10:00:34Z", "path": "/v1/query", "status": 200, "latency_ms": 914.6, "tokens": 1223, "cost_usd": 0.003058, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:35Z", "path": "/v1/query", "status": 200, "latency_ms": 1035.3, "tokens": 1216, "cost_usd": 0.00304, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:36Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 828.2, "tokens": 771, "cost_usd": 0.001928, "no_answer": false}
+{"ts": "2026-12-15T10:00:37Z", "path": "/v1/query", "status": 200, "latency_ms": 845.1, "tokens": 674, "cost_usd": 0.001685, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:38Z", "path": "/v1/query", "status": 200, "latency_ms": 423.3, "tokens": 1009, "cost_usd": 0.002523, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:39Z", "path": "/v1/ingest", "status": 200, "latency_ms": 1071.9, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:00:40Z", "path": "/v1/query", "status": 200, "latency_ms": 608.2, "tokens": 707, "cost_usd": 0.001768, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:41Z", "path": "/v1/ingest", "status": 200, "latency_ms": 558.6, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:00:42Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 827.0, "tokens": 658, "cost_usd": 0.001645, "no_answer": false}
+{"ts": "2026-12-15T10:00:43Z", "path": "/v1/query", "status": 200, "latency_ms": 700.2, "tokens": 1006, "cost_usd": 0.002515, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:44Z", "path": "/v1/query", "status": 200, "latency_ms": 699.9, "tokens": 984, "cost_usd": 0.00246, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:45Z", "path": "/v1/query", "status": 200, "latency_ms": 589.4, "tokens": 663, "cost_usd": 0.001658, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:46Z", "path": "/v1/query", "status": 200, "latency_ms": 1553.2, "tokens": 1011, "cost_usd": 0.002528, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:47Z", "path": "/v1/query", "status": 200, "latency_ms": 706.1, "tokens": 1070, "cost_usd": 0.002675, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:48Z", "path": "/v1/query", "status": 200, "latency_ms": 675.7, "tokens": 1020, "cost_usd": 0.00255, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:49Z", "path": "/v1/query", "status": 200, "latency_ms": 536.1, "tokens": 796, "cost_usd": 0.00199, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:50Z", "path": "/v1/ingest", "status": 200, "latency_ms": 524.3, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:00:51Z", "path": "/v1/query", "status": 200, "latency_ms": 261.2, "tokens": 419, "cost_usd": 0.001048, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:52Z", "path": "/v1/query", "status": 200, "latency_ms": 887.9, "tokens": 847, "cost_usd": 0.002118, "no_answer": true, "cache_hit": false}
+{"ts": "2026-12-15T10:00:53Z", "path": "/v1/query", "status": 200, "latency_ms": 524.9, "tokens": 948, "cost_usd": 0.00237, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:54Z", "path": "/v1/query", "status": 200, "latency_ms": 439.3, "tokens": 944, "cost_usd": 0.00236, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:55Z", "path": "/v1/query", "status": 200, "latency_ms": 559.3, "tokens": 796, "cost_usd": 0.00199, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:56Z", "path": "/v1/query", "status": 200, "latency_ms": 665.4, "tokens": 905, "cost_usd": 0.002263, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:00:57Z", "path": "/v1/query", "status": 200, "latency_ms": 596.2, "tokens": 913, "cost_usd": 0.002283, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:00:58Z", "path": "/v1/query", "status": 200, "latency_ms": 896.4, "tokens": 876, "cost_usd": 0.00219, "no_answer": true, "cache_hit": false}
+{"ts": "2026-12-15T10:00:59Z", "path": "/v1/query", "status": 200, "latency_ms": 359.6, "tokens": 874, "cost_usd": 0.002185, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:00Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 1339.0, "tokens": 692, "cost_usd": 0.00173, "no_answer": false}
+{"ts": "2026-12-15T10:01:01Z", "path": "/v1/query", "status": 200, "latency_ms": 940.8, "tokens": 530, "cost_usd": 0.001325, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:02Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 555.0, "tokens": 684, "cost_usd": 0.00171, "no_answer": false}
+{"ts": "2026-12-15T10:01:03Z", "path": "/v1/query", "status": 200, "latency_ms": 444.5, "tokens": 819, "cost_usd": 0.002048, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:04Z", "path": "/v1/ingest", "status": 200, "latency_ms": 585.0, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:01:05Z", "path": "/v1/query", "status": 200, "latency_ms": 579.9, "tokens": 1213, "cost_usd": 0.003033, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:06Z", "path": "/v1/query", "status": 200, "latency_ms": 671.9, "tokens": 992, "cost_usd": 0.00248, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:07Z", "path": "/v1/query", "status": 200, "latency_ms": 849.8, "tokens": 483, "cost_usd": 0.001208, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:08Z", "path": "/v1/query", "status": 200, "latency_ms": 970.1, "tokens": 752, "cost_usd": 0.00188, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:09Z", "path": "/v1/query", "status": 200, "latency_ms": 653.9, "tokens": 996, "cost_usd": 0.00249, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:10Z", "path": "/v1/query", "status": 200, "latency_ms": 1223.3, "tokens": 988, "cost_usd": 0.00247, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:11Z", "path": "/v1/query", "status": 200, "latency_ms": 689.5, "tokens": 649, "cost_usd": 0.001623, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:12Z", "path": "/v1/ingest", "status": 200, "latency_ms": 910.6, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:01:13Z", "path": "/v1/query", "status": 200, "latency_ms": 697.6, "tokens": 898, "cost_usd": 0.002245, "no_answer": true, "cache_hit": false}
+{"ts": "2026-12-15T10:01:14Z", "path": "/v1/query", "status": 200, "latency_ms": 773.0, "tokens": 745, "cost_usd": 0.001863, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:15Z", "path": "/v1/query", "status": 200, "latency_ms": 793.1, "tokens": 982, "cost_usd": 0.002455, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:16Z", "path": "/v1/query", "status": 200, "latency_ms": 456.7, "tokens": 1419, "cost_usd": 0.003548, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:17Z", "path": "/v1/query", "status": 200, "latency_ms": 626.3, "tokens": 685, "cost_usd": 0.001713, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:18Z", "path": "/v1/query", "status": 200, "latency_ms": 968.1, "tokens": 741, "cost_usd": 0.001853, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:19Z", "path": "/v1/query", "status": 200, "latency_ms": 534.5, "tokens": 927, "cost_usd": 0.002318, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:20Z", "path": "/v1/query", "status": 200, "latency_ms": 927.9, "tokens": 886, "cost_usd": 0.002215, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:21Z", "path": "/v1/query", "status": 200, "latency_ms": 985.9, "tokens": 1416, "cost_usd": 0.00354, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:22Z", "path": "/v1/query", "status": 200, "latency_ms": 951.4, "tokens": 997, "cost_usd": 0.002493, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:23Z", "path": "/v1/query", "status": 200, "latency_ms": 997.4, "tokens": 879, "cost_usd": 0.002198, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:24Z", "path": "/v1/query", "status": 200, "latency_ms": 986.6, "tokens": 1273, "cost_usd": 0.003183, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:25Z", "path": "/v1/query", "status": 200, "latency_ms": 573.2, "tokens": 846, "cost_usd": 0.002115, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:26Z", "path": "/v1/query", "status": 200, "latency_ms": 656.8, "tokens": 944, "cost_usd": 0.00236, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:27Z", "path": "/v1/ingest", "status": 200, "latency_ms": 836.2, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:01:28Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 861.8, "tokens": 861, "cost_usd": 0.002153, "no_answer": false}
+{"ts": "2026-12-15T10:01:29Z", "path": "/v1/query", "status": 200, "latency_ms": 473.7, "tokens": 1137, "cost_usd": 0.002843, "no_answer": true, "cache_hit": false}
+{"ts": "2026-12-15T10:01:30Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 1649.0, "tokens": 780, "cost_usd": 0.00195, "no_answer": false}
+{"ts": "2026-12-15T10:01:31Z", "path": "/v1/query", "status": 200, "latency_ms": 753.8, "tokens": 948, "cost_usd": 0.00237, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:32Z", "path": "/v1/query", "status": 200, "latency_ms": 500.5, "tokens": 1021, "cost_usd": 0.002553, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:33Z", "path": "/v1/query", "status": 200, "latency_ms": 386.1, "tokens": 1049, "cost_usd": 0.002623, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:34Z", "path": "/v1/query", "status": 200, "latency_ms": 808.5, "tokens": 1124, "cost_usd": 0.00281, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:35Z", "path": "/v1/query", "status": 200, "latency_ms": 1782.4, "tokens": 898, "cost_usd": 0.002245, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:36Z", "path": "/v1/query", "status": 200, "latency_ms": 472.0, "tokens": 955, "cost_usd": 0.002388, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:37Z", "path": "/v1/query", "status": 200, "latency_ms": 2161.6, "tokens": 1047, "cost_usd": 0.002618, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:38Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 708.5, "tokens": 993, "cost_usd": 0.002483, "no_answer": false}
+{"ts": "2026-12-15T10:01:39Z", "path": "/v1/query", "status": 200, "latency_ms": 406.8, "tokens": 1034, "cost_usd": 0.002585, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:40Z", "path": "/v1/query", "status": 200, "latency_ms": 546.9, "tokens": 824, "cost_usd": 0.00206, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:41Z", "path": "/v1/query", "status": 200, "latency_ms": 651.3, "tokens": 1056, "cost_usd": 0.00264, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:42Z", "path": "/v1/query", "status": 200, "latency_ms": 378.1, "tokens": 485, "cost_usd": 0.001213, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:43Z", "path": "/v1/query", "status": 200, "latency_ms": 685.0, "tokens": 1073, "cost_usd": 0.002683, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:44Z", "path": "/v1/query", "status": 200, "latency_ms": 979.8, "tokens": 869, "cost_usd": 0.002173, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:45Z", "path": "/v1/query", "status": 200, "latency_ms": 394.0, "tokens": 1070, "cost_usd": 0.002675, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:46Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 1502.7, "tokens": 1039, "cost_usd": 0.002598, "no_answer": false}
+{"ts": "2026-12-15T10:01:47Z", "path": "/v1/query", "status": 200, "latency_ms": 695.6, "tokens": 914, "cost_usd": 0.002285, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:48Z", "path": "/v1/query", "status": 200, "latency_ms": 854.5, "tokens": 1098, "cost_usd": 0.002745, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:49Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 673.5, "tokens": 878, "cost_usd": 0.002195, "no_answer": false}
+{"ts": "2026-12-15T10:01:50Z", "path": "/v1/query/stream", "status": 200, "latency_ms": 861.1, "tokens": 1024, "cost_usd": 0.00256, "no_answer": false}
+{"ts": "2026-12-15T10:01:51Z", "path": "/v1/ingest", "status": 200, "latency_ms": 889.1, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:01:52Z", "path": "/v1/query", "status": 200, "latency_ms": 930.8, "tokens": 1243, "cost_usd": 0.003108, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:53Z", "path": "/v1/query", "status": 200, "latency_ms": 584.5, "tokens": 1024, "cost_usd": 0.00256, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:54Z", "path": "/v1/ingest", "status": 200, "latency_ms": 668.2, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:01:55Z", "path": "/v1/ingest", "status": 200, "latency_ms": 656.0, "tokens": 0, "cost_usd": 0.0, "no_answer": false}
+{"ts": "2026-12-15T10:01:56Z", "path": "/v1/query", "status": 200, "latency_ms": 1238.5, "tokens": 875, "cost_usd": 0.002188, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:57Z", "path": "/v1/query", "status": 200, "latency_ms": 752.1, "tokens": 992, "cost_usd": 0.00248, "no_answer": false, "cache_hit": true}
+{"ts": "2026-12-15T10:01:58Z", "path": "/v1/query", "status": 200, "latency_ms": 1547.7, "tokens": 1193, "cost_usd": 0.002983, "no_answer": false, "cache_hit": false}
+{"ts": "2026-12-15T10:01:59Z", "path": "/v1/ingest", "status": 200, "latency_ms": 554.1, "tokens": 0, "cost_usd": 0.0, "no_answer": false}

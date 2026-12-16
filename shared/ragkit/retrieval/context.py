@@ -59,7 +59,8 @@ def build_context(hits: list[SearchHit], max_tokens: int = 3000, dedupe: bool = 
         picked.append(h)
         used += t
     if order == "source":
-        picked.sort(key=lambda h: (h.chunk.metadata.get("source", h.chunk.doc_id), h.chunk.start))
+        picked.sort(key=lambda h: (h.chunk.metadata.get("source", h.chunk.doc_id), h.chunk.doc_id,
+                                   h.chunk.index, h.chunk.start))
     text = "\n".join(f"{_header(h.chunk)}\n{h.chunk.text}\n" for h in picked).strip()
     return ContextBundle(text=text, chunk_ids=[h.chunk.id for h in picked], tokens=used, dropped=dropped)
 

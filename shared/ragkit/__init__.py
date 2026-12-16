@@ -13,5 +13,13 @@ from .models import Answer, Chunk, Citation, Document, IngestReport, RAGConfig, 
 
 __version__ = "1.0.0"
 
-__all__ = ["Answer", "Chunk", "Citation", "Document", "IngestReport", "RAGConfig", "SearchHit",
+
+def __getattr__(name: str):  # noqa: ANN202 - lazy so `import ragkit` stays light
+    if name == "RAGPipeline":
+        from .pipeline import RAGPipeline
+        return RAGPipeline
+    raise AttributeError(f"module 'ragkit' has no attribute {name!r}")
+
+
+__all__ = ["RAGPipeline", "Answer", "Chunk", "Citation", "Document", "IngestReport", "RAGConfig", "SearchHit",
            "RagkitError", "MissingDependency", "ConfigError", "IngestionError", "StoreError", "__version__"]

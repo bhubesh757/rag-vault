@@ -18,6 +18,11 @@ reranker can fix. Make ingestion idempotent, observable and incremental.
 - The nightly job re-embeds everything; you want delta ingestion
 - Duplicate or near-duplicate documents crowd out the right answer
 
+> **Design first for architecture requests.** When asked to design or build a whole RAG
+> system, follow the 12-step flow in `rag-architecture-design` (requirements -> pattern ->
+> Mermaid diagram -> components -> data flow -> tech choices -> trade-offs -> structure ->
+> implement -> test -> evaluate -> improve) before writing code. This skill fills in steps 6 and 9 for the ingestion module.
+
 ## Pipeline
 
 ```mermaid
@@ -114,14 +119,14 @@ python3 scripts/document_loader.py data/ --recursive --json
 python3 scripts/document_loader.py --url https://example.com/docs/page.html
 
 # Structure: headings, paragraphs, tables, code blocks
-python3 scripts/document_parser.py data/sample.md --tables
-python3 scripts/document_parser.py data/sample.md --json
+python3 scripts/document_parser.py ../../shared/sample_corpus/products.md --tables
+python3 scripts/document_parser.py ../../shared/sample_corpus/products.md --json
 
 # Metadata: title, format, language, counts, dates, headings, sha256
 python3 scripts/metadata_extractor.py data/ --json
 
 # Cleaning
-python3 scripts/document_cleaner.py data/sample.md --out runs/clean.txt
+python3 scripts/document_cleaner.py data/messy.txt --out runs/clean.txt
 
 # Exact and near duplicates
 python3 scripts/deduplicator.py data/ --threshold 0.9 --json
@@ -143,7 +148,7 @@ plan = IngestManifest("runs/manifest.json").plan(docs)   # new / changed / uncha
 ```
 
 Prompt for a full pipeline design: `ingestion.build-ingestion-pipeline`
-(`python3 ../rag-prompt-engineering/scripts/prompt_render.py show ingestion.build-ingestion-pipeline`).
+(render it with the `rag-prompt-engineering` skill's `prompt_render.py show ingestion.build-ingestion-pipeline`).
 
 ## Connections
 

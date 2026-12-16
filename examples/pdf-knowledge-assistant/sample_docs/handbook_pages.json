@@ -1,0 +1,24 @@
+{
+  "title": "Northwind Robotics Employee Handbook",
+  "pages": [
+    [
+      "Northwind Robotics Employee Handbook",
+      "Chapter 1: Working hours",
+      "Core working hours are 10:00 to 16:00 local time.",
+      "Employees may work remotely up to three days per week.",
+      "Remote work schedules are approved by the team lead every quarter."
+    ],
+    [
+      "Chapter 2: Time off",
+      "Full-time employees receive 25 vacation days per year.",
+      "Unused vacation days can be carried over until March 31 of the next year.",
+      "Sick leave does not require a doctor's note for the first three days."
+    ],
+    [
+      "Chapter 3: Equipment and security",
+      "Every employee receives a laptop with full-disk encryption enabled.",
+      "Lost or stolen laptops must be reported to the security team within 24 hours.",
+      "Passwords must be at least 14 characters long."
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+# The example imports ragkit from ../../shared (or set RAG_VAULT_HOME).
+numpy>=1.24
+pydantic>=2.5
+networkx>=3.0     # optional: KnowledgeGraph.to_networkx()
+# optional
+# neo4j>=5.0      # large graphs
+# openai>=1.30    # LLM extraction and answers

@@ -21,6 +21,11 @@ traversed and cited.
 Do not add a graph for single-fact lookups: measure first. If vector or hybrid
 RAG answers the evaluation set, the graph only adds cost.
 
+> **Design first for architecture requests.** When asked to design or build a whole RAG
+> system, follow the 12-step flow in `rag-architecture-design` (requirements -> pattern ->
+> Mermaid diagram -> components -> data flow -> tech choices -> trade-offs -> structure ->
+> implement -> test -> evaluate -> improve) before writing code. This skill fills in steps 2, 6 and 9 when the pattern is Graph RAG.
+
 ## Pipeline
 
 ```mermaid
@@ -100,13 +105,13 @@ Run from this skill's folder. Mock mode needs no LLM or Neo4j.
 
 ```bash
 # Build a knowledge graph from documents; write JSON and a Mermaid diagram
-python3 scripts/graph_builder.py --docs data/ --out runs/kg.json --mermaid runs/kg.md
+python3 scripts/graph_builder.py --docs ../../shared/sample_corpus --out runs/kg.json --mermaid runs/kg.md
 # Also load into Neo4j (NEO4J_URI, NEO4J_USER, NEO4J_PASSWORD from the environment)
-python3 scripts/graph_builder.py --docs data/ --out runs/kg.json --neo4j
+python3 scripts/graph_builder.py --docs ../../shared/sample_corpus --out runs/kg.json --neo4j
 
 # Answer a multi-hop question with graph + vector retrieval
-python3 scripts/graph_query.py --graph runs/kg.json --docs data/ "Who does the head of support report to?" --hops 2 --mock
-python3 scripts/graph_query.py --graph runs/kg.json --docs data/ "Which company did Northwind acquire?" --hops 1 --mock
+python3 scripts/graph_query.py --graph runs/kg.json --docs ../../shared/sample_corpus "Who does the head of support report to?" --hops 2 --mock
+python3 scripts/graph_query.py --graph runs/kg.json --docs ../../shared/sample_corpus "Which company did Northwind acquire?" --hops 1 --mock
 ```
 
 Library use:
