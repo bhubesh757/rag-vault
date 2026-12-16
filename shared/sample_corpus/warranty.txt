@@ -1,0 +1,7 @@
+Northwind Robotics Hardware Warranty
+
+All Northwind robots include a 24-month limited warranty from the date of delivery.
+The warranty covers defects in materials and workmanship.
+Batteries are covered for 12 months or 1,500 charge cycles, whichever comes first.
+The warranty does not cover damage from misuse, unauthorized modification or water exposure.
+Extended warranty can be purchased for up to 5 years in total.

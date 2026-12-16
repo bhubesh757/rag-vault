@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+runs/
+results*.json
+results*.jsonl
+baseline.json
+eval-results.json
+my_costs.json
+.DS_Store

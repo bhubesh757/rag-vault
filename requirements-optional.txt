@@ -1,0 +1,28 @@
+# Optional backends. Core rag-vault needs only requirements.txt (pydantic).
+# Install what you use; every tool explains which package it is missing.
+numpy>=1.26                 # faster vector math in the in-memory store
+tiktoken>=0.7               # exact token counts
+pypdf>=4.0                  # PDF ingestion
+python-docx>=1.1            # DOCX ingestion
+openpyxl>=3.1               # Excel ingestion
+pytesseract>=0.3            # OCR for scanned documents (needs the tesseract binary)
+Pillow>=10.0
+sentence-transformers>=3.0  # local embeddings and cross-encoder reranking
+transformers>=4.40          # Hugging Face embeddings
+faiss-cpu>=1.8              # FAISS vector index
+chromadb>=0.5               # ChromaDB
+qdrant-client>=1.9          # Qdrant (local mode or server)
+psycopg[binary]>=3.1        # PostgreSQL + pgvector
+pgvector>=0.3
+pinecone>=5.0               # Pinecone
+weaviate-client>=4.6        # Weaviate
+networkx>=3.2               # graph analytics for Graph RAG
+neo4j>=5.20                 # Neo4j graph backend
+langgraph>=0.2              # agentic RAG workflows
+fastapi>=0.110              # RAG API service
+uvicorn[standard]>=0.29
+httpx>=0.27                 # FastAPI TestClient
+redis>=5.0                  # response cache and ingestion queue
+ragas>=0.2                  # optional evaluation adapter
+deepeval>=1.0               # optional evaluation adapter
+pytest>=8.0

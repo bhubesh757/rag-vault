@@ -1,0 +1,7 @@
+{
+  "faq": [
+    {"question": "How do I reset an Orion AMR?", "answer": "Hold the power button for 10 seconds, then wait for the status light to turn green."},
+    {"question": "What are the support hours?", "answer": "Standard support is available Monday to Friday, 8:00 to 18:00 Central Time. SEV-1 incidents are handled 24/7."},
+    {"question": "How do I update robot firmware?", "answer": "Firmware updates are pushed from the Fleet Console during the maintenance window you schedule."}
+  ]
+}

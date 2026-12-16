@@ -1,0 +1,12 @@
+{"question": "How long do customers have to return unopened hardware?", "ground_truth": "Unopened hardware can be returned within 30 days of delivery for a full refund.", "gold_chunk_sources": ["refund_policy.md"]}
+{"question": "What restocking fee applies to opened hardware?", "ground_truth": "A 15% restocking fee applies to opened hardware returned within 30 days.", "gold_chunk_sources": ["refund_policy.md"]}
+{"question": "How many items per hour can the Atlas Picker pick?", "ground_truth": "The Atlas Picker picks up to 600 items per hour.", "gold_chunk_sources": ["products.md"]}
+{"question": "What is the maximum load of the Orion AMR?", "ground_truth": "The Orion AMR carries loads up to 300 kg.", "gold_chunk_sources": ["products.md"]}
+{"question": "How long is robot telemetry retained?", "ground_truth": "Robot telemetry is retained for 90 days.", "gold_chunk_sources": ["security_policy.html"]}
+{"question": "How long must passwords be?", "ground_truth": "Passwords must be at least 14 characters long.", "gold_chunk_sources": ["security_policy.html"]}
+{"question": "Who is the CEO of Northwind Robotics?", "ground_truth": "Maya Chen is the CEO of Northwind Robotics.", "gold_chunk_sources": ["org_chart.md"]}
+{"question": "What severity is a fleet outage affecting a customer site?", "ground_truth": "A fleet outage affecting a customer site is a SEV-1 incident.", "gold_chunk_sources": ["incident_runbook.md"]}
+{"question": "How long is the battery warranty?", "ground_truth": "Batteries are covered for 12 months or 1,500 charge cycles, whichever comes first.", "gold_chunk_sources": ["warranty.txt"]}
+{"question": "What is the list price of the Orion AMR?", "ground_truth": "The Orion AMR list price is 42000 USD.", "gold_chunk_sources": ["pricing.csv"]}
+{"question": "How do I reset an Orion AMR?", "ground_truth": "Hold the power button for 10 seconds, then wait for the status light to turn green.", "gold_chunk_sources": ["support_faq.json"]}
+{"question": "When are approved refunds issued?", "ground_truth": "Approved refunds are issued to the original payment method within 10 business days.", "gold_chunk_sources": ["refund_policy.md"]}
