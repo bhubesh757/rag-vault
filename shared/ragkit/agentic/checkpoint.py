@@ -66,8 +66,16 @@ class SQLiteCheckpointer:
         return [{"step": s, "node": n, "created_at": t} for s, n, t in rows]
 
     def close(self) -> None:
-        if self._mem is not None:
-            self._mem.close()
+        """Close the in-memory connection (file databases are closed after every call)."""
+        mem = getattr(self, "_mem", None)
+        if mem is not None:
+            mem.close()  # idempotent
+
+    def __del__(self) -> None:  # close the ":memory:" connection instead of leaking it (ResourceWarning)
+        try:
+            self.close()
+        except Exception:  # noqa: BLE001 - interpreter shutdown
+            pass
 
 
 class FallbackGraph:

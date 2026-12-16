@@ -1,9 +1,12 @@
 """Tests for the graph RAG example (mock mode, no network)."""
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+os.environ.setdefault("RAGKIT_OFFLINE", "1")  # mock tests never download tiktoken encodings
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 

@@ -14,7 +14,7 @@ Usage:
         --var document_count=50000 --var document_formats="pdf, docx" \\
         --var queries_per_day=20000 --var cloud_provider=AWS \\
         --var vector_database=undecided --var llm_provider="Azure OpenAI" --strict
-    python3 scripts/prompt_render.py render retrieval.hybrid-search --vars vars.json --out prompt.md
+    python3 scripts/prompt_render.py render retrieval.implement-hybrid-search --vars vars.json --out prompt.md
     python3 scripts/prompt_render.py check
 
 Exit codes: 0 ok, 1 check found problems, 2 bad input (unknown id, missing
@@ -134,7 +134,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--json", action="store_true", help="machine-readable output")
 
     s = sub.add_parser("show", parents=[common], help="print a prompt file as written")
-    s.add_argument("id", help="prompt id, e.g. retrieval.hybrid-search")
+    s.add_argument("id", help="prompt id, e.g. retrieval.implement-hybrid-search")
     s.add_argument("--json", action="store_true", help="metadata and sections as JSON")
 
     s = sub.add_parser("render", parents=[common], help="fill {{variables}} and print the prompt to paste")

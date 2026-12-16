@@ -14,7 +14,12 @@ import sys
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
-import _bootstrap  # noqa: F401
+# --mock means "no network": set this before ragkit loads so nothing (e.g. tiktoken
+# fetching an encoding) tries to download. An explicit RAGKIT_OFFLINE wins.
+if "--mock" in sys.argv[1:]:
+    os.environ.setdefault("RAGKIT_OFFLINE", "1")
+
+import _bootstrap  # noqa: E402,F401
 
 from ragkit.errors import ConfigError, IngestionError, MissingDependency, RagkitError, StoreError
 

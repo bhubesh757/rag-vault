@@ -1,8 +1,11 @@
 """Tests for the enterprise hybrid RAG example (mock mode, no network)."""
+import os
 import secrets
 import sys
 import unittest
 from pathlib import Path
+
+os.environ.setdefault("RAGKIT_OFFLINE", "1")  # mock tests never download tiktoken encodings
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 

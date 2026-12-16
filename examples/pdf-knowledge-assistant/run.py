@@ -9,9 +9,13 @@
 Exit 1 when a built-in demo question is answered incorrectly.
 """
 import argparse
+import os
 import sys
 import tempfile
 from pathlib import Path
+
+if "--mock" in sys.argv[1:]:  # mock mode never touches the network (no tiktoken download)
+    os.environ.setdefault("RAGKIT_OFFLINE", "1")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 

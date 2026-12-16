@@ -87,6 +87,7 @@ class CacheTests(TempDirTestCase):
         path = self.tmp / "emb.db"
         inner = CountingEmbedder(dim=32)
         c = CachedEmbedder(inner, path)
+        self.addCleanup(c.close)
         self.assertEqual(c.dim, 32)
         v1 = c.embed(["alpha", "beta"])
         self.assertEqual(sorted(inner.seen), ["alpha", "beta"])
@@ -97,16 +98,21 @@ class CacheTests(TempDirTestCase):
         # a new process (new instance, same file) still hits the cache
         inner2 = CountingEmbedder(dim=32)
         c2 = CachedEmbedder(inner2, path)
+        self.addCleanup(c2.close)
         self.assertEqual(c2.embed(["alpha"])[0], v1[0])
         self.assertEqual(inner2.seen, [])
 
     def test_cache_keyed_on_version(self):
         path = self.tmp / "emb.db"
         a = CountingEmbedder(dim=32)
-        CachedEmbedder(a, path).embed(["alpha"])
+        ca = CachedEmbedder(a, path)
+        self.addCleanup(ca.close)
+        ca.embed(["alpha"])
         b = CountingEmbedder(dim=32)
         b.version = "v-other"
-        CachedEmbedder(b, path).embed(["alpha"])
+        cb = CachedEmbedder(b, path)
+        self.addCleanup(cb.close)
+        cb.embed(["alpha"])
         self.assertEqual(b.seen, ["alpha"], "a different model version must not reuse cached vectors")
 
     def test_validate_dims(self):

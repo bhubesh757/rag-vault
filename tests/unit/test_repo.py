@@ -143,6 +143,24 @@ class Prompts(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 
+class PromptIdsInHelp(unittest.TestCase):
+    def test_prompt_ids_in_prompt_render_help_exist(self):
+        """Examples in prompt_render.py's --help must name real prompt ids."""
+        tool = SKILLS / "rag-prompt-engineering" / "scripts" / "prompt_render.py"
+        if not tool.exists() or not PROMPTS.exists():
+            self.skipTest("prompt tool or prompts/ missing")
+        ids = set()
+        for md in PROMPTS.rglob("*.md"):
+            m = re.search(r"^id:\s*(\S+)", md.read_text(encoding="utf-8"), re.M)
+            if m:
+                ids.add(m.group(1))
+        areas = {i.split(".")[0] for i in ids}
+        used = set(re.findall(r"\b([a-z][a-z-]*\.[a-z][a-z0-9-]+)\b", tool.read_text(encoding="utf-8")))
+        used = {u for u in used if u.split(".")[0] in areas}
+        self.assertTrue(used, "no prompt ids found in prompt_render.py")
+        self.assertFalse(used - ids, f"unknown prompt ids in prompt_render.py: {sorted(used - ids)}")
+
+
 class CliConventions(unittest.TestCase):
     def test_scripts_exist(self):
         self.assertTrue(cli_scripts(), "no CLI scripts found")
@@ -167,6 +185,25 @@ class CliConventions(unittest.TestCase):
                 if ragkit_lines:
                     self.assertTrue(boot, "imports ragkit without `import _bootstrap`")
                     self.assertLess(min(boot), min(ragkit_lines), "_bootstrap must be imported before ragkit")
+
+    def test_shared_helpers_are_identical_copies(self):
+        """_cli.py and _bootstrap.py are copied into every skill; copies must not drift apart."""
+        for name in ("_cli.py", "_bootstrap.py"):
+            copies = {p.read_text(encoding="utf-8") for p in SKILLS.glob(f"*/scripts/{name}")}
+            with self.subTest(helper=name):
+                self.assertLessEqual(len(copies), 1, f"skills/*/scripts/{name} copies differ")
+
+    def test_mock_flag_sets_offline_before_ragkit_loads(self):
+        """--mock must set RAGKIT_OFFLINE=1 (no tiktoken download) when _cli is imported."""
+        helper = next(iter(sorted(SKILLS.glob("*/scripts/_cli.py"))), None)
+        if helper is None:
+            self.skipTest("no _cli.py")
+        code = ("import os, sys; sys.argv = ['x', '--mock']; sys.path.insert(0, %r); import _cli; "
+                "print(os.environ.get('RAGKIT_OFFLINE'))" % str(helper.parent))
+        env = {k: v for k, v in clean_env().items() if k != "RAGKIT_OFFLINE"}
+        r = subprocess.run([PY, "-c", code], capture_output=True, text=True, timeout=60, env=env)
+        self.assertEqual(r.returncode, 0, r.stderr[-800:])
+        self.assertEqual(r.stdout.strip(), "1")
 
     def test_help_runs(self):
         for p in cli_scripts():

@@ -11,7 +11,7 @@
         {
           "name": "agentic_rag.py",
           "path": "skills/rag-agentic-workflows/scripts/agentic_rag.py",
-          "exists": false
+          "exists": true
         }
       ],
       "prompts": [
@@ -161,12 +161,12 @@
         {
           "name": "rag_benchmark.py",
           "path": "skills/rag-evaluation-benchmarking/scripts/rag_benchmark.py",
-          "exists": false
+          "exists": true
         },
         {
           "name": "rag_evaluator.py",
           "path": "skills/rag-evaluation-benchmarking/scripts/rag_evaluator.py",
-          "exists": false
+          "exists": true
         }
       ],
       "prompts": [
@@ -199,12 +199,12 @@
         {
           "name": "graph_builder.py",
           "path": "skills/rag-graph-engineering/scripts/graph_builder.py",
-          "exists": false
+          "exists": true
         },
         {
           "name": "graph_query.py",
           "path": "skills/rag-graph-engineering/scripts/graph_query.py",
-          "exists": false
+          "exists": true
         }
       ],
       "prompts": [
@@ -223,12 +223,12 @@
         {
           "name": "rag_api.py",
           "path": "skills/rag-production-engineering/scripts/rag_api.py",
-          "exists": false
+          "exists": true
         },
         {
           "name": "rag_monitor.py",
           "path": "skills/rag-production-engineering/scripts/rag_monitor.py",
-          "exists": false
+          "exists": true
         },
         {
           "name": "rag_pipeline.py",

@@ -9,3 +9,29 @@ baseline.json
 eval-results.json
 my_costs.json
 .DS_Store
+.env.*
+!.env.example
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+# local databases: embedding caches, checkpoints, audit stores
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.langgraph
+# vector indexes and tool outputs written next to the repo
+*.faiss
+*.index
+idx.json
+m.json
+vectors.jsonl
+report.json
+kg.json
+# selftest / test scratch (normally under the system temp dir)
+ragvault-selftest-*/
+ragvault-test-*/
+ragvault-it-*/
+installed/

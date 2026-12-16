@@ -1,9 +1,12 @@
 """Unit tests for the PDF knowledge assistant example (mock mode, no network)."""
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+os.environ.setdefault("RAGKIT_OFFLINE", "1")  # mock tests never download tiktoken encodings
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))

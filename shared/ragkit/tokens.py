@@ -1,7 +1,9 @@
 """Token counting: tiktoken when installed and the encoding loads, else a regex estimate.
 
 Set ``RAGKIT_TOKENIZER=estimate`` to skip tiktoken (e.g. offline, where the
-encoding file cannot be downloaded). Loading the encoding is bounded by
+encoding file cannot be downloaded). ``RAGKIT_OFFLINE=1`` and ``MOCK_LLM=1``
+(set by every CLI's ``--mock``) also skip it unless the encoding is already in
+tiktoken's local cache, so mock runs never touch the network. Loading the encoding is bounded by
 ``RAGKIT_TIKTOKEN_TIMEOUT`` seconds (default 3); after one failure the estimate is used.
 
 ``count_tokens`` never raises; the estimate is within ~10-15% of cl100k for English.
@@ -43,6 +45,36 @@ def _load_with_timeout(fn: Any, arg: str, timeout: float) -> tuple[Any | None, B
     return box.get("enc"), box.get("err")
 
 
+def _offline() -> bool:
+    """True when the environment asks for no network (offline or mock runs)."""
+    return (os.environ.get("RAGKIT_OFFLINE", "").lower() in ("1", "true", "yes")
+            or os.environ.get("MOCK_LLM", "").lower() in ("1", "true", "yes"))
+
+
+_BLOB = "https://openaipublic.blob.core.windows.net/encodings/{}.tiktoken"
+
+
+def _in_local_cache(tiktoken: Any, model: str) -> bool:
+    """True when tiktoken can load ``model``'s encoding from its local cache (no download)."""
+    import hashlib
+    import tempfile
+
+    try:
+        name = model if model in tiktoken.list_encoding_names() else tiktoken.encoding_name_for_model(model)
+    except Exception:  # noqa: BLE001 - unknown model: treat as not cached
+        return False
+    if name == "p50k_edit":
+        name = "p50k_base"
+    if name not in ("cl100k_base", "o200k_base", "p50k_base", "r50k_base"):
+        return False
+    cache_dir = os.environ.get("TIKTOKEN_CACHE_DIR", os.environ.get(
+        "DATA_GYM_CACHE_DIR", os.path.join(tempfile.gettempdir(), "data-gym-cache")))
+    if not cache_dir:
+        return False
+    key = hashlib.sha1(_BLOB.format(name).encode()).hexdigest()
+    return os.path.isfile(os.path.join(cache_dir, key))
+
+
 @lru_cache(maxsize=8)
 def _encoding(model: str) -> Any | None:
     global _LOAD_FAILED
@@ -52,6 +84,8 @@ def _encoding(model: str) -> Any | None:
         import tiktoken  # optional
     except ImportError:
         return None
+    if _offline() and not _in_local_cache(tiktoken, model):
+        return None  # offline/mock: never download an encoding
     timeout = float(os.environ.get("RAGKIT_TIKTOKEN_TIMEOUT", "3") or 3)
 
     def load(name: str) -> Any:

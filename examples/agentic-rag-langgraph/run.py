@@ -10,9 +10,13 @@ Exit codes: 0 ok, 1 a demo check failed, 2 bad input.
 """
 import argparse
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
+
+if "--mock" in sys.argv[1:]:  # mock mode never touches the network (no tiktoken download)
+    os.environ.setdefault("RAGKIT_OFFLINE", "1")
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))

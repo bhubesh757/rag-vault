@@ -77,15 +77,20 @@ class KGTests(unittest.TestCase):
         g.add_entity("Northwind Robotics Inc.")
         g.add_relation("Bob Singh", "works_at", "Northwind Robotics Inc.")
         g.resolve_entities(threshold=0.8)
-        nodes = strings_in(json.loads(json.dumps(g.to_json(), default=str)))
-        self.assertFalse("Northwind Robotics Inc." in nodes and "Northwind Robotics" in nodes,
-                         "variants were not merged")
-        survivor = "Northwind Robotics" if "Northwind Robotics" in nodes else "Northwind Robotics Inc."
+        js = json.loads(json.dumps(g.to_json(), default=str))
+        # Only node *names* count: an export may keep merged variants as aliases of the survivor.
+        names = [str(n.get("name", n.get("id", ""))) if isinstance(n, dict) else name_of(n) for n in js["nodes"]]
+        variants = [n for n in names if n in ("Northwind Robotics", "Northwind Robotics Inc.")]
+        self.assertEqual(len(variants), 1, f"variants were not merged into one entity: {names}")
+        survivor = variants[0]
         nb = {name_of(n) for n in g.neighbors(survivor)}
         self.assertTrue({"Alice Chen", "Bob Singh"} <= nb, nb)
+        endpoints = {e.get("source") for e in js["edges"]} | {e.get("target") for e in js["edges"]}
+        loser = ({"Northwind Robotics", "Northwind Robotics Inc."} - {survivor}).pop()
+        self.assertNotIn(loser, endpoints, "edges still point at the merged-away variant")
         # distinct entities stay distinct
-        self.assertIn("Acme Sensors", nodes)
-        self.assertIn("Alice Chen", nodes)
+        self.assertIn("Acme Sensors", names)
+        self.assertIn("Alice Chen", names)
 
     def test_exports(self):
         g = self.kg()

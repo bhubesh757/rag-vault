@@ -29,6 +29,7 @@ if str(SHARED) not in sys.path:
     sys.path.insert(0, str(SHARED))
 
 os.environ.setdefault("RAGKIT_LOG_LEVEL", "ERROR")
+os.environ.setdefault("RAGKIT_OFFLINE", "1")  # never download tiktoken encodings in tests
 
 
 def bad_input_errors() -> tuple:

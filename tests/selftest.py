@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Run every rag-vault CLI once against the bundled sample data, then the unit suite.
+"""Run every rag-vault CLI once against the bundled sample data, then the test suites.
 
     python3 tests/selftest.py            # all checks
     python3 tests/selftest.py -k chunk   # only checks whose name contains "chunk"
     python3 tests/selftest.py -v         # show output of passing checks too
-    python3 tests/selftest.py --no-unit  # skip the unit-test check
+    python3 tests/selftest.py --no-unit  # CLI checks only (skip unit, integration and example tests)
 
 No API keys and no network: every model call uses --mock. Checks that need an
 optional package (faiss-cpu, chromadb, qdrant-client, fastapi, langgraph, ...)
@@ -168,6 +168,8 @@ CHECKS = [
          "--var", "document_formats=pdf", "--var", "queries_per_day=5000", "--var", "cloud_provider=aws",
          "--var", "vector_database=qdrant", "--var", "llm_provider=anthropic"],
         [PY, sc(PR, "prompt_render.py"), "check"]], 0, None, ""),
+    ("codex adapter index up to date", [[PY, str(ROOT / "adapters" / "codex" / "build_codex_index.py"), "--check"]],
+     0, "__file__:" + str(ROOT / "adapters" / "codex" / "build_codex_index.py"), "OK"),
     # rag-graph-engineering
     ("graph builder + query", [
         [PY, sc(GR, "graph_builder.py"), "--docs", C, "--out", "kg.json", "--mermaid", "kg.md"],
@@ -218,7 +220,14 @@ if not any(ex.parent.name == "pdf-knowledge-assistant" for ex in EXAMPLES):
                    [[PY, str(ROOT / "examples" / "pdf-knowledge-assistant" / "run.py"), "--mock"]], 0, "__file__:" +
                    str(ROOT / "examples" / "pdf-knowledge-assistant" / "run.py"), ""))
 
-UNIT = ("unit tests", [[PY, "-m", "unittest", "discover", "-s", "tests/unit", "-t", "."]], 0, None, "OK")
+# test suites run from the repository root (cwd = ROOT); "OK" must appear in unittest's summary
+SUITES = [("unit tests", [[PY, "-m", "unittest", "discover", "-s", "tests/unit", "-t", "."]], 0, None, "OK"),
+          ("integration tests", [[PY, "-m", "unittest", "discover", "-s", "tests/integration", "-t", "."]],
+           0, None, "OK")]
+for _t in sorted((ROOT / "examples").glob("*/tests")) if (ROOT / "examples").exists() else []:
+    SUITES.append((f"example {_t.parent.name} tests",
+                   [[PY, "-m", "unittest", "discover", "-s", str(_t.relative_to(ROOT))]], 0, None, "OK"))
+SUITE_NAMES = {name for name, *_ in SUITES}
 
 
 def need_ok(need):
@@ -235,7 +244,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("-k", help="only run checks whose name contains this")
     ap.add_argument("-v", action="store_true", help="show the output of passing checks too")
-    ap.add_argument("--no-unit", action="store_true", help="skip the unit-test check")
+    ap.add_argument("--no-unit", action="store_true",
+                    help="skip the test suites (unit, integration, examples' tests); run only the CLI checks")
     ap.add_argument("--json", action="store_true", help="print a JSON summary at the end")
     a = ap.parse_args()
     passed = failed = skipped = 0
@@ -244,8 +254,8 @@ def main():
     env = {k: v for k, v in os.environ.items() if k not in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY",
                                                            "AZURE_OPENAI_API_KEY", "PINECONE_API_KEY", "PG_DSN",
                                                            "RAG_VAULT_HOME", "PYTHONPATH")}
-    env.update({"PYTHONDONTWRITEBYTECODE": "1", "RAGKIT_LOG_LEVEL": "ERROR", "MOCK_LLM": "1"})
-    checks = CHECKS + ([] if a.no_unit else [UNIT])
+    env.update({"PYTHONDONTWRITEBYTECODE": "1", "RAGKIT_LOG_LEVEL": "ERROR", "MOCK_LLM": "1", "RAGKIT_OFFLINE": "1"})
+    checks = CHECKS + ([] if a.no_unit else SUITES)
     try:
         for name, cmds, want, need, must in checks:
             if a.k and a.k.lower() not in name.lower():
@@ -257,7 +267,7 @@ def main():
                 results.append({"name": name, "status": "SKIP"})
                 continue
             t0, out, rc, completed = time.time(), "", 0, True
-            cwd = ROOT if name == "unit tests" else work
+            cwd = ROOT if name in SUITE_NAMES else work
             for cmd in cmds:
                 try:
                     r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=900)

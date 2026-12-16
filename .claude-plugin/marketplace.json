@@ -1,0 +1,32 @@
+{
+  "name": "rag-vault",
+  "owner": {
+    "name": "bhubesh757"
+  },
+  "metadata": {
+    "description": "Claude skills and Python tools for designing, building, evaluating, securing and deploying production RAG systems.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "rag-engineering",
+      "description": "All 12 rag-vault skills for end-to-end RAG engineering.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rag-agentic-workflows",
+        "./skills/rag-architecture-design",
+        "./skills/rag-chunking-engineering",
+        "./skills/rag-document-ingestion",
+        "./skills/rag-embedding-engineering",
+        "./skills/rag-evaluation-benchmarking",
+        "./skills/rag-graph-engineering",
+        "./skills/rag-production-engineering",
+        "./skills/rag-prompt-engineering",
+        "./skills/rag-retrieval-optimization",
+        "./skills/rag-security-engineering",
+        "./skills/rag-vector-database"
+      ]
+    }
+  ]
+}

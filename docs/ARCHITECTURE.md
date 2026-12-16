@@ -185,4 +185,4 @@ variables: [document_count, document_formats, queries_per_day, cloud_provider, v
 `tests/unit/test_<area>.py` with `unittest`, no network, no keys, temp dirs only.
 Tests that need an optional package use `@unittest.skipUnless(has("faiss"), ...)`.
 `tests/selftest.py` runs every CLI command in section 4 against sample data and
-then the unit suite, and prints PASS/FAIL/SKIP per check.
+then the unit, integration and example test suites, and prints PASS/FAIL/SKIP per check.
